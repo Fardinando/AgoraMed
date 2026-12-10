@@ -18,3 +18,39 @@
 .ab-referencias li{padding:15px 0}.ab-ref-titulo{font-size:.86rem;color:#e3eef2;line-height:1.5}.ab-ref-acoes{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:10px}.ab-referencias .ab-ref-acoes a{display:inline-flex;flex:none;padding:6px 0;color:#cfbfff;font-size:.78rem;min-height:36px;align-items:center}.ab-referencias .ab-ref-acoes .ab-ref-pdf{padding:7px 13px;border:1px solid #a68bd6;border-radius:8px;background:#b6a0f414;color:#e5d8ff}.ab-ref-acoes a:hover{text-decoration:underline;text-underline-offset:4px}
 
 .pagina-abertura .ab-selecionado{transition:background-color .18s,color .18s,border-color .18s}.pagina-abertura .ab-selecionado:hover,.pagina-abertura .ab-selecionado:focus-visible{background-color:#cfbfff;border-color:#e2d6ff;color:#192334;text-decoration:none}.ab-selecionado:hover .ab-selecionado-texto,.ab-selecionado:focus-visible .ab-selecionado-texto{text-decoration:underline;text-underline-offset:4px}.ab-selecionado .ab-play{text-decoration:none}@media(prefers-reduced-motion:reduce){.pagina-abertura .ab-selecionado{transition:none}}
+
+/* A capa do AgoraBook acompanha exatamente a altura do player no desktop. */
+@media(min-width:1101px){.ab-principal{grid-template-rows:auto auto;align-items:stretch}.ab-video{display:contents}.ab-player{grid-column:1;grid-row:1}.ab-ebook{grid-column:2;grid-row:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:16px;gap:8px;overflow:hidden}.ab-ebook img{width:auto;max-width:65%;height:clamp(100px,14vw,260px);object-fit:contain}.ab-ebook h2{font-size:clamp(15px,1.2vw,22px);margin:0}.ab-ebook>p{margin:0}.ab-ebook .ab-botao{margin-top:0;padding:10px}.ab-video>h2{grid-column:1;grid-row:2;margin:0}.ab-video>p{grid-column:1;grid-row:3;margin:0}}
+
+/* Cabeçalho e referências compartilham um único quadro. */
+.ab-biblioteca-grade{grid-template-columns:minmax(0,1fr)}.ab-referencias>h3{font-family:'Playfair Display',Georgia,serif;font-size:1.65rem;font-weight:400;margin:8px 0 12px}.ab-guias-intro{color:#bad0da;font-size:.9rem;line-height:1.7;max-width:900px;margin:0 0 20px}
+
+/* O player ocupa toda a coluna, evitando o vão criado pelo tamanho intrínseco do iframe. */
+@media(min-width:1101px){
+ .ab-principal{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);column-gap:16px;row-gap:16px}
+ .ab-principal .ab-player{width:100%;min-width:0;box-sizing:border-box;align-self:start}
+ .ab-principal .ab-ebook{contain:size;box-sizing:border-box;height:100%;min-width:0;justify-content:space-evenly;gap:8px}
+ .ab-principal .ab-ebook img{margin:0 auto;max-height:58%;height:auto;max-width:65%;width:auto;min-height:0;flex-shrink:1}
+ .ab-principal .ab-ebook h2{flex-shrink:0}
+ .ab-principal .ab-ebook .ab-botao{flex-shrink:0}
+}
+
+/* Biblioteca compacta: diretriz em destaque e quatro referências em grade. */
+.ab-biblioteca .ab-referencias{padding:24px;background:#0c2c35;border-color:#365e69}
+.ab-biblioteca .ab-referencias>.ab-icone{display:none}
+.ab-biblioteca .ab-referencias>h3{margin:0 0 8px}
+.ab-biblioteca .ab-guias-intro{margin:0 0 24px;font-size:.88rem}
+.ab-biblioteca #ab-referencias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ab-biblioteca #ab-referencias>li{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #31535f;border-radius:12px;background:#09252e;box-sizing:border-box}
+.ab-biblioteca #ab-referencias>.ab-ref-diretriz{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(110deg,#153843,#252b42);border-color:#8c75b7}
+.ab-biblioteca .ab-ref-titulo{font-size:.94rem;font-weight:600;line-height:1.5}
+.ab-biblioteca .ab-ref-titulo small{display:block;width:max-content;margin:10px 0 0;padding:3px 9px;font-weight:400;font-size:.66rem;background:#24434f;color:#c7d8df;border-radius:5px}
+.ab-biblioteca .ab-ref-diretriz small{color:#dbc8fb;background:#b49bd51a}
+.ab-biblioteca .ab-ref-acoes{margin-top:auto;padding-top:22px;gap:12px 18px;align-items:center}
+.ab-biblioteca .ab-ref-diretriz .ab-ref-acoes{margin:0;padding:0;flex-shrink:0}
+.ab-biblioteca .ab-ref-acoes .ab-ref-pdf{order:-1;background:#c8b1f0;color:#17252f;border-color:#c8b1f0;font-weight:600;padding:9px 14px;min-height:40px;box-sizing:border-box}
+.ab-biblioteca .ab-ref-acoes .ab-ref-pdf:hover{background:#dfcef8;text-decoration:none}
+.ab-biblioteca .ab-ref-acoes a:not(.ab-ref-pdf){color:#b8cbd3;font-size:.74rem}
+.ab-biblioteca .ab-nota{margin:20px 0 0;font-size:.7rem;color:#9bb4bf}
+@media(max-width:1100px){.ab-biblioteca #ab-referencias>.ab-ref-diretriz{flex-direction:column;align-items:stretch;gap:18px}.ab-biblioteca .ab-ref-diretriz .ab-ref-acoes{flex-shrink:1}}
+@media(max-width:760px){.ab-biblioteca .ab-referencias{padding:20px 16px}.ab-biblioteca #ab-referencias{grid-template-columns:minmax(0,1fr);gap:12px}.ab-biblioteca #ab-referencias>li{padding:18px}.ab-biblioteca .ab-ref-acoes{padding-top:18px}.ab-biblioteca .ab-ref-titulo{font-size:.9rem}}

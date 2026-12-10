@@ -54,7 +54,7 @@
 .pagina-aula .aula-linha .icone { width: 30px; height: 30px; font-size: 1rem; }
 .pagina-aula .aula-linha[aria-current="page"] { background: #123f4b; box-shadow: inset 3px 0 #6ce0e8; }
 .pagina-aula .aula-linha .texto strong { font-size: .81rem; }
-.aula-atual { display: inline-block; margin-top: 9px; padding: 3px 8px; border: 1px solid #4b95a4; border-radius: 5px; color: #9aeaf1; font-size: .64rem; }
+.aula-atual { display: inline-block; margin-top: 9px; margin-inline-start: 12px; padding: 3px 8px; border: 1px solid #4b95a4; border-radius: 5px; color: #9aeaf1; font-size: .64rem; }
 .modulo-vazio { padding: 14px; color: #b9ced5; font-size: .8rem; }
 .aula-curriculo .progresso-dica { border-top: 1px solid #315c68; padding-top: 18px; margin: 24px 6px 0; font-size: .7rem; }
 .pagina-aula .form-comentario textarea { background: #071d25; color: #f5f9fa; border-color: #416d7b; line-height: 1.7; min-height: 120px; }

@@ -1,0 +1,33 @@
+/* Terceira dobra: estilos limitados à apresentação do método. */
+.metodo-aulas{background:radial-gradient(ellipse at 10% 40%,#58226966,transparent 65%),linear-gradient(120deg,#30143e,#24112f);color:#faf4fe;padding:64px 0 54px}
+.metodo-aulas .metodo-conteudo{width:min(1200px,calc(100% - 64px))}
+.metodo-aulas .metodo-cabecalho{text-align:center}
+.metodo-aulas .metodo-eyebrow{font-size:13px;font-weight:650;letter-spacing:.22em;color:#e8d3f1;margin:0 0 22px}
+.metodo-aulas h2{font:400 clamp(32px,3.3vw,46px)/1.22 var(--fonte-titulos);letter-spacing:-.025em;color:#fff8ff;margin:0}
+.metodo-aulas h2 em,.metodo-aulas .metodo-fecho em{color:#d9b6ef;font-weight:400}
+.metodo-aulas .metodo-intro{max-width:940px;margin:22px auto 0;color:#e8daee;font-size:18px;line-height:1.65}
+.metodo-aulas .metodo-grade{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:42px}
+.metodo-aulas .metodo-previa{min-width:0;margin:0}
+.metodo-aulas .metodo-aula-ilustracao{background:radial-gradient(ellipse at 80% 80%,#1e6570aa,transparent),linear-gradient(135deg,#06313b,#0c414b);border:1px solid #dabcea;border-radius:18px;padding:28px 28px 0;overflow:hidden;box-shadow:0 15px 35px #12051c33}
+.metodo-aulas .metodo-aula-rotulo{font-size:12px;letter-spacing:.18em;color:#f0e6f9;margin:0 0 16px}
+.metodo-aulas .metodo-aula-ilustracao h3{font:400 clamp(24px,2.2vw,30px)/1.3 var(--fonte-titulos);color:#fff;margin:0;position:relative;z-index:1}
+.metodo-aulas .metodo-cena{position:relative;height:260px;margin-top:14px}
+.metodo-aulas .metodo-cena img{position:absolute;width:78%;height:auto;right:-65px;bottom:-25px;filter:drop-shadow(0 8px 15px #100d3033)}
+.metodo-aulas .metodo-exame{position:absolute;width:65%;left:0;top:26px;z-index:1;padding:22px 18px;background:linear-gradient(135deg,#fbfaff,#e4e4ed);border:1px solid #fff;border-radius:4px;color:#153943;transform:rotate(-7deg);box-shadow:0 10px 25px #00121844}
+.metodo-aulas .metodo-exame>span{font:400 17px/1.3 var(--fonte-titulos)}
+.metodo-aulas .metodo-exame-resultado{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;border-block:1px solid #bcc3ce;padding:10px 0;font-size:13px}
+.metodo-aulas .metodo-exame-resultado b{background:#d8b9ee;padding:5px;border-radius:3px;white-space:nowrap;font-size:14px}
+.metodo-aulas .metodo-exame p{font-size:12px;line-height:1.6;margin:12px 0;color:#24424d}
+.metodo-aulas .metodo-exame p strong{font-size:14px;font-weight:600}
+.metodo-aulas .metodo-exame i{display:block;width:85%;height:3px;background:#c7cad5;margin-top:10px}
+.metodo-aulas .metodo-exame i:last-child{width:65%}
+.metodo-aulas figcaption{text-align:center;font-size:12px;line-height:1.6;color:#d9c6e3;font-style:italic;margin-top:12px}
+.metodo-aulas .metodo-etapas{list-style:none;padding:0;margin:0;display:grid;gap:24px}
+.metodo-aulas .metodo-etapas li{display:grid;grid-template-columns:44px 1fr;gap:20px;position:relative}
+.metodo-aulas .metodo-etapas li:not(:last-child)::after{content:'';position:absolute;top:44px;bottom:-24px;left:21px;width:1px;background:#aa83be88}
+.metodo-aulas .metodo-etapas li>span{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d7b2e6;border-radius:50%;color:#f2ddfb;font-size:17px}
+.metodo-aulas .metodo-etapas h3{font:400 26px/1.25 var(--fonte-titulos);color:#fff5ff;margin:0 0 6px}
+.metodo-aulas .metodo-etapas p{font-size:16px;line-height:1.6;color:#e1cfe9;margin:0}
+.metodo-aulas .metodo-fecho{border-top:1px solid #a879bd66;padding-top:28px;text-align:center;font:400 clamp(27px,2.7vw,38px)/1.3 var(--fonte-titulos);color:#fff7ff;margin:36px 0 0}
+@media(max-width:900px){.metodo-aulas .metodo-grade{gap:28px}.metodo-aulas .metodo-aula-ilustracao{padding:22px 18px 0}.metodo-aulas .metodo-exame{width:77%;padding:16px 12px}.metodo-aulas .metodo-cena img{right:-50px;width:85%}.metodo-aulas .metodo-etapas h3{font-size:23px}.metodo-aulas .metodo-etapas li{gap:12px}}
+@media(max-width:700px){.metodo-aulas{padding:44px 0}.metodo-aulas .metodo-conteudo{width:calc(100% - 36px)}.metodo-aulas .metodo-eyebrow{font-size:11px;letter-spacing:.14em}.metodo-aulas h2{font-size:32px}.metodo-aulas .metodo-intro{font-size:16px}.metodo-aulas .metodo-grade{grid-template-columns:1fr;gap:32px;margin-top:28px}.metodo-aulas .metodo-previa{width:100%;max-width:490px;justify-self:center}.metodo-aulas .metodo-aula-ilustracao h3{font-size:25px}.metodo-aulas .metodo-exame{width:70%}.metodo-aulas .metodo-cena img{width:78%;right:-45px}.metodo-aulas .metodo-etapas{gap:26px}.metodo-aulas .metodo-etapas li{gap:16px}.metodo-aulas .metodo-etapas li:not(:last-child)::after{bottom:-26px}.metodo-aulas .metodo-fecho{font-size:28px}}

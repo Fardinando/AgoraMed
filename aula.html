@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="css/styles.css?v=73">
   <link rel="stylesheet" href="css/inicio.css?v=50">
   <link rel="stylesheet" href="css/curso.css?v=117">
-  <link rel="stylesheet" href="css/aula.css?v=54">
+  <link rel="stylesheet" href="css/aula.css?v=20261120">
   <link rel="stylesheet" href="css/quiz-aula.css?v=66">
   <link rel="stylesheet" href="css/dialogos.css?v=56">
 <link rel="stylesheet" href="css/tema-curso.css?v=117">
+<link rel="stylesheet" href="css/cad-curso.css?v=1">
+<link rel="stylesheet" href="css/gasometria-atividades.css?v=1">
+<link rel="stylesheet" href="css/puxar-atualizar.css?v=1">
+  <link rel="stylesheet" href="css/agorapocket.css?v=1">
 </head>
 <body class="pagina-cursos pagina-curso pagina-aula">
 
@@ -41,6 +45,89 @@
     <div class="aula-layout" id="aula-conteudo">
       <div class="aula-principal">
         <div class="palco-video" id="palco"></div>
+        <section class="agorapocket" id="agorapocket" aria-labelledby="agorapocket-titulo" hidden>
+          <div class="agorapocket-linha">
+            <img class="agorapocket-capa" src="img/agorapocket-hipercalemia-aula05.jpg" width="132" height="74" alt="" loading="lazy">
+            <div class="agorapocket-intro">
+              <h2 id="agorapocket-titulo">AgoraPocket</h2>
+              <p>Resumo da aula <span id="agorapocket-duracao" hidden>· Vídeo de 1min19s</span></p>
+            </div>
+            <div class="agorapocket-acoes">
+              <button class="btn contorno" type="button" aria-haspopup="dialog" aria-controls="agorapocket-player" hidden>Assistir ao resumo</button>
+              <button class="btn contorno" type="button" aria-expanded="false" aria-controls="agorapocket-texto">Ler resumo</button>
+            </div>
+          </div>
+          <div class="agorapocket-texto" id="agorapocket-texto" hidden>
+            <h3>O que explica o potássio elevado?</h3>
+            <dl>
+              <div><dt>Redistribuição</dt><dd>Com menos ação da insulina, a bomba de sódio e potássio recebe menos estímulo e menos potássio entra nas células. A hipertonicidade pode favorecer a saída de potássio, e o efeito da acidose depende do seu tipo e do contexto.</dd></div>
+              <div><dt>Liberação celular</dt><dd>Quando as células se rompem, liberam potássio e outros componentes. Isso pode ocorrer na rabdomiólise por esmagamento muscular, na lise tumoral e na hemólise intravascular.</dd></div>
+              <div><dt>Hemólise no tubo</dt><dd>A ruptura de hemácias na amostra pode elevar o valor medido no exame e causar pseudohipercalemia.</dd></div>
+              <div><dt>Mecanismos combinados</dt><dd>Redistribuição e liberação podem ocorrer no mesmo paciente. O valor isolado do potássio não identifica o mecanismo. Use o contexto e as pistas de cada hipótese.</dd></div>
+            </dl>
+            <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+          </div>
+        </section>
+        <template id="agorapocket-texto-aula01">
+          <h3>Primeiras perguntas no plantão</h3>
+          <dl>
+            <div><dt>Avaliação inicial</dt><dd>Confira o valor, o estado do paciente e o eletrocardiograma. Procure fraqueza, bradicardia, instabilidade e alterações elétricas novas. Um ECG normal pode acompanhar hipercalemia grave.</dd></div>
+            <div><dt>Tendência e contexto</dt><dd>Compare as dosagens e avalie a diurese e a função renal. Oligúria e lesão muscular podem ajudar a explicar uma elevação persistente. Diante de bradicardia importante, confira também a pressão e os medicamentos que reduzem a condução cardíaca.</dd></div>
+            <div><dt>Confirmação</dt><dd>Se o resultado for inesperado, confira a qualidade da amostra e considere repetir a coleta. Na presença de gravidade, a confirmação segue em paralelo à monitorização e ao tratamento.</dd></div>
+            <div><dt>Prioridade</dt><dd>Junte quatro informações para decidir a urgência: valor do potássio, velocidade da subida, eletrocardiograma e estado clínico.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
+        <template id="agorapocket-texto-aula02">
+          <h3>A fisiologia do potássio que muda a conduta</h3>
+          <dl>
+            <div><dt>Distribuição do potássio</dt><dd>A maior parte do potássio corporal está dentro das células. A bomba de sódio e potássio usa ATP para transportar três sódios para fora e dois potássios para dentro. Insulina e estímulo beta-dois favorecem a entrada de potássio, sobretudo no músculo.</dd></div>
+            <div><dt>Membrana e condução</dt><dd>A elevação do potássio extracelular despolariza parcialmente a membrana. Se isso persiste, diminui a disponibilidade dos canais rápidos de sódio. A condução cardíaca pode ficar mais lenta e pode haver fraqueza muscular.</dd></div>
+            <div><dt>Eliminação renal</dt><dd>No néfron distal, a aldosterona, a chegada de sódio e o fluxo tubular influenciam a eliminação de potássio na urina.</dd></div>
+            <div><dt>Três objetivos do tratamento</dt><dd>O cálcio intravenoso, quando indicado, protege temporariamente o coração. Insulina e salbutamol deslocam potássio para dentro das células. A remoção reduz o estoque corporal. Se a eliminação segue comprometida, o potássio sérico pode voltar a subir após a queda inicial.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
+        <template id="agorapocket-texto-aula03">
+          <h3>O que explica o valor do potássio?</h3>
+          <dl>
+            <div><dt>O que o exame mede</dt><dd>Potássio sérico é a concentração no líquido extracelular. A maior parte do potássio corporal está dentro das células, principalmente no músculo.</dd></div>
+            <div><dt>Três vias</dt><dd>Entrada e eliminação alteram o estoque corporal. A redistribuição muda onde o potássio está. Insulina e estímulo beta-dois favorecem a entrada nas células.</dd></div>
+            <div><dt>Potássio alto e estoques diferentes</dt><dd>O estoque pode estar aumentado, preservado ou reduzido. Na hiperglicemia descompensada, a redistribuição pode elevar o potássio sérico enquanto a diurese osmótica reduz o estoque.</dd></div>
+            <div><dt>Como interpretar a trajetória</dt><dd>O potássio sérico pode cair durante o tratamento da hiperglicemia e voltar a subir após a diálise. Interprete a série de exames com a ingestão, as perdas, a função renal e a glicemia. O eletrocardiograma ajuda a avaliar o efeito elétrico.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
+        <template id="agorapocket-texto-aula04">
+          <h3>Paciente ou amostra?</h3>
+          <dl>
+            <div><dt>Coleta e transporte</dt><dd>Hemólise no tubo libera potássio. Abrir e fechar a mão repetidamente durante a coleta pode elevar o potássio naquele braço. Transporte, armazenamento, atraso e contaminação também podem interferir.</dd></div>
+            <div><dt>Soro e plasma</dt><dd>Na trombocitose, a coagulação pode elevar o potássio no soro. Em alguns casos de leucocitose extrema, o manuseio pode romper células frágeis e elevar o potássio no plasma, produzindo pseudohipercalemia reversa.</dd></div>
+            <div><dt>Como confirmar</dt><dd>Revise a coleta e o manuseio. Quando indicado, compare soro e plasma com heparina de lítio colhidos ao mesmo tempo. A gasometria é rápida, mas pode não sinalizar hemólise.</dd></div>
+            <div><dt>Quando agir em paralelo</dt><dd>Potássio muito elevado exige avaliação imediata. Se houver alterações no ECG ou sinais de gravidade, a conduta urgente segue em paralelo à confirmação.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
+        <template id="agorapocket-texto-aula06">
+          <h3>Quando o rim não consegue eliminar potássio</h3>
+          <dl>
+            <div><dt>Diurese e eliminação</dt><dd>Mesmo com diurese preservada, o rim pode secretar pouco potássio. No néfron distal, a secreção depende da capacidade tubular, da chegada de sódio, do fluxo e da ação da aldosterona.</dd></div>
+            <div><dt>Sódio, fluxo e néfrons</dt><dd>Na insuficiência cardíaca, congestão pode coexistir com menor entrega distal de sódio e líquido. A lesão renal e a doença renal avançada também podem limitar a eliminação.</dd></div>
+            <div><dt>Aldosterona e resposta tubular</dt><dd>Diabetes, hipercalemia persistente e acidose metabólica hiperclorêmica levantam a suspeita de acidose tubular renal tipo 4. Alguns medicamentos reduzem a secreção de potássio mesmo quando há aldosterona.</dd></div>
+            <div><dt>Queda e rebote</dt><dd>A insulina desloca potássio para dentro das células. Se a eliminação segue comprometida, o potássio pode voltar a subir. Acompanhe a tendência e avalie cedo a remoção efetiva.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
+        <template id="agorapocket-texto-aula07">
+          <h3>Medicamentos e fontes de potássio que passam despercebidos</h3>
+          <dl>
+            <div><dt>Carga de potássio</dt><dd>Confira substitutos do sal com cloreto de potássio, alimentos com potássio adicionado, suplementos e produtos com eletrólitos. No hospital, revise fórmulas nutricionais e soluções administradas. Considere a quantidade efetivamente recebida.</dd></div>
+            <div><dt>Eliminação renal</dt><dd>IECA e BRA podem reduzir a produção de aldosterona. Anti-inflamatórios podem reduzir a liberação de renina, e a heparina pode diminuir a produção de aldosterona. A espironolactona bloqueia a ação do hormônio. A trimetoprima bloqueia o canal de sódio ENaC e reduz a secreção de potássio no néfron distal. Tacrolimo e ciclosporina podem dificultar a excreção por efeitos renais e tubulares.</dd></div>
+            <div><dt>Redistribuição</dt><dd>Betabloqueadores, sobretudo os não seletivos, podem reduzir a captação de potássio pelas células.</dd></div>
+            <div><dt>O que mudou?</dt><dd>Doença renal crônica, lesão renal aguda, diabetes, acidose e queda da perfusão renal mudam a suscetibilidade. Revise medicamentos novos, ajustes de dose e produtos de uso por conta própria. Identifique fatores corrigíveis ao avaliar se é preciso suspender em definitivo um tratamento com benefício cardíaco ou renal.</dd></div>
+          </dl>
+          <p class="agorapocket-nota">Resumo baseado no roteiro da aula, com apoio de IA.</p>
+        </template>
         <div class="cab-aula">
           <p class="curso-eyebrow" id="a-modulo"></p>
           <h1 id="a-titulo">Carregando aula…</h1>
@@ -90,15 +177,24 @@
       </aside>
     </div>
     <div class="aviso oculto" id="aula-indisponivel" role="status">Aula não encontrada ou indisponível para sua conta. <a href="app.html">Voltar para meus cursos</a></div>
+    <dialog class="agorapocket-player" id="agorapocket-player" aria-labelledby="agorapocket-player-titulo">
+      <header>
+        <div><h2 id="agorapocket-player-titulo">AgoraPocket</h2><p>Redistribuição e liberação celular de potássio</p></div>
+        <form method="dialog"><button class="btn contorno" type="submit" autofocus>Fechar</button></form>
+      </header>
+      <div class="agorapocket-video"></div>
+    </dialog>
   </main>
   <footer class="rodape"><div class="container">AGORAMED · Pronto para o plantão</div></footer>
 
   <script src="js/dialogos.js?v=56"></script>
-  <script src="js/player-curso.js?v=119"></script>
+  <script src="js/player-curso.js?v=139"></script>
+  <script src="js/agorapocket.js?v=7"></script>
   <script src="js/tema-curso.js?v=117"></script>
-  <script src="js/store.js?v=118"></script>
+  <script src="js/store.js?v=135"></script>
   <script src="js/quiz-aula.js?v=67"></script>
-  <script src="js/atividades-curso.js?v=3"></script>
+  <script src="js/atividades-curso.js?v=134"></script>
+  <script src="js/gasometria-curso.js?v=1"></script><script src="js/cad-curso.js?v=1"></script>
   <script type="module">
     await Store.iniciar();
     const usuario = Store.proteger();
@@ -135,10 +231,11 @@
       const palco = document.getElementById('palco');
       const yt = (aula.youtubeId || '').trim();
       if(aula.streamUid){
-        await PlayerCurso.montar(palco,{aulaId:aula.id,titulo:aula.titulo});
+        await PlayerCurso.montar(palco,{aulaId:aula.id,titulo:aula.titulo,poster:({'29d0208a-eea7-4024-879f-85f572812c56':'img/hipercalemia-aula01-thumbnail-20261120.png','c73d08a6-4711-41d5-82c1-b8fa68aaa75d':'img/hipercalemia-aula02-thumbnail-20261123.png','6456d65e-8879-4b0d-9032-499f4a97678f':'img/hipercalemia-aula04-thumbnail.png'})[aula.id]||''});
       } else if (yt) {
+        const controle = AgoraPocket.disponivel(curso, aula) ? '&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '';
         palco.innerHTML = `<iframe
-          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"
+          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${controle}"
           title="${UI.escapar(aula.titulo)}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           allowfullscreen loading="lazy"></iframe>`;
@@ -146,6 +243,7 @@
         palco.innerHTML = `<div class="video-vazio"><div><h3>Vídeo em produção</h3><p>Esta aula será publicada em breve. Enquanto isso, baixe o material e participe do espaço de dúvidas.</p></div></div>`;
       }
 
+      void AgoraPocket.montar(curso, aula, palco);
       document.title = `AGORAMED — ${aula.titulo}`;
       document.getElementById('a-titulo').textContent = aula.titulo;
       document.getElementById('a-desc').textContent = aula.descricao || '';
@@ -359,7 +457,9 @@
       });
     }
 
+    if (CadCurso.eh(curso) && aula) await CadCurso.aula(curso, modulo, aula);
     UI.navInferior('cursos');
   </script>
+<script src="js/puxar-atualizar.js?v=1"></script>
 </body>
 </html>

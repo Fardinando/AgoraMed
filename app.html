@@ -12,10 +12,12 @@
   <link rel="stylesheet" href="css/styles.css?v=73">
   <link rel="stylesheet" href="css/sobre.css">
   <link rel="stylesheet" href="css/inicio.css?v=85">
+  <link rel="stylesheet" href="css/inicio-destaque.css?v=6">
   <link rel="preload" href="fonts/playfair-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/dialogos.css?v=56">
+<link rel="stylesheet" href="css/puxar-atualizar.css?v=1">
 </head>
-<body class="pagina-cursos">
+<body class="pagina-cursos inicio-lancamento">
 
   <header class="topo">
     <div class="container">
@@ -40,27 +42,47 @@
   <section class="hero">
     <div class="container">
       <p class="inicio-eyebrow">SUA ÁREA DE APRENDIZADO</p>
-      <h1 id="titulo-hero">Seu <em>próximo passo</em> na medicina.</h1>
+      <h1 id="titulo-hero">Seu próximo passo no plantão.</h1>
+      <p class="inicio-subtitulo">Aprenda, pratique e continue de onde parou.</p>
       <div class="inicio-marca-dagua" aria-hidden="true"><img src="img/agoramed-monograma-branco.png" alt="" width="458" height="278"></div>
     </div>
   </section>
 
-  <main class="container" id="cursos">
+  <main class="container" id="inicio">
+
+    <section class="inicio-hiper" id="inicio-hiper" aria-labelledby="inicio-hiper-titulo" hidden>
+      <div class="inicio-hiper-copy">
+        <p class="inicio-hiper-selo" id="inicio-hiper-selo">NOVO CURSO · EM DESTAQUE</p>
+        <p class="inicio-hiper-curso">TRATAMENTO DA HIPERCALEMIA EM ADULTOS</p>
+        <h2 id="inicio-hiper-titulo">O potássio veio alto.<br><em>e agora?</em></h2>
+        <p class="inicio-hiper-proposta">Entenda a conduta, pratique a prescrição e receba feedback sobre suas decisões.</p>
+        <ul class="inicio-hiper-beneficios" aria-label="O que está incluído"><li>34 aulas · 9 módulos</li><li>270 questões</li><li>Oficinas e simulação</li></ul>
+        <a class="inicio-hiper-cta" id="inicio-hiper-cta" href="hipercalemia.html?utm_source=plataforma&amp;utm_medium=interno&amp;utm_campaign=hipercalemia_inicio">Conhecer o curso <span aria-hidden="true">→</span></a>
+        <p class="inicio-hiper-condicoes" id="inicio-hiper-condicoes" hidden></p>
+      </div>
+      <div class="inicio-hiper-visual" aria-hidden="true">
+        <img class="inicio-hiper-rins" src="img/hipercalemia-rins-violeta.webp" width="1100" height="872" alt="" fetchpriority="high">
+        <img class="inicio-hiper-oficina" src="img/agoraprescreva-demo-thumbnail.webp" width="1536" height="864" alt="">
+      </div>
+    </section>
 
     <!-- linha: continuar assistindo -->
     <section class="secao oculto" id="secao-continuar">
-      <div class="secao-cab"><h2>Continue assistindo</h2></div>
+      <div class="secao-cab"><h2>Continue de onde parou</h2></div>
       <div class="linha-cartoes" id="linha-continuar"></div>
     </section>
 
     <button class="inicio-ver-cursos oculto" id="ver-meus-cursos" type="button" aria-expanded="false" aria-controls="secao-meus-cursos">Ver todos os meus cursos <span aria-hidden="true">→</span></button>
 
+    <!-- Mantém o destino #cursos usado pela navegação superior e inferior. -->
+    <div id="cursos"></div>
     <!-- linha: meus cursos -->
     <section class="secao" id="secao-meus-cursos" aria-labelledby="titulo-meus-cursos">
       <div class="secao-cab">
-        <h2 id="titulo-meus-cursos">Meus cursos</h2>
+        <h2 id="titulo-meus-cursos">Sua biblioteca</h2>
         <span class="contador" id="cont-cursos"></span>
       </div>
+      <p class="biblioteca-legenda">Seus cursos e conteúdos com acesso liberado.</p>
       <div class="linha-cartoes" id="linha-cursos"></div>
       <div id="vazio-cursos" class="aviso oculto">
         Os cursos gratuitos e os cursos pagos liberados para você aparecerão aqui.
@@ -75,11 +97,16 @@
       <div class="linha-cartoes" id="linha-catalogo"></div>
     </section>
 
-    <!-- linha: divulgação -->
-    <section class="secao">
+    <section class="secao oculto" id="secao-em-breve" aria-labelledby="titulo-em-breve">
+      <div class="secao-cab"><h2 id="titulo-em-breve">Em breve na AgoraMed</h2></div>
+      <p class="catalogo-legenda">Novos temas para ampliar sua prática clínica.</p>
+      <div class="linha-cartoes" id="linha-em-breve"></div>
+    </section>
+
+    <!-- Divulgações adicionais continuam disponíveis, sem repetir os cursos acima. -->
+    <section class="secao" id="secao-novidades">
       <div class="secao-cab">
-        <h2>Novidades e cursos em destaque</h2>
-        <span class="contador">não perca</span>
+        <h2>Novidades da AgoraMed</h2>
       </div>
       <div class="linha-cartoes" id="linha-promo"></div>
     </section>
@@ -106,11 +133,12 @@
   </footer>
 
   <script src="js/dialogos.js?v=56"></script>
-  <script src="js/store.js?v=72"></script>
-  <script src="js/catalogo-cursos.js?v=83"></script>
+  <script src="js/store.js?v=135"></script>
+  <script src="js/catalogo-cursos.js?v=132"></script>
   <script type="module">
     await Store.iniciar();
     const usuario = Store.proteger();
+    if (usuario) {
 
     document.getElementById('nome-topo').textContent = usuario.nome;
     document.getElementById('avatar-topo').textContent = UI.iniciais(usuario.nome);
@@ -133,6 +161,53 @@
 
     /* ---------------------------------------------- render dos cursos */
     const meus = Store.cursosDoUsuario(usuario);
+    const HIPER_ID = 'fa3c5d8d-94c4-4321-be7a-1cc45741a983';
+    const catalogo = Store.catalogo();
+    const hiperLiberado = meus.find(c => c.id === HIPER_ID);
+    const hiperCatalogo = catalogo.find(c => c.id === HIPER_ID);
+    const destaque = document.getElementById('inicio-hiper');
+    if (hiperLiberado || hiperCatalogo) {
+      destaque.hidden = false;
+      const botao = document.getElementById('inicio-hiper-cta');
+      const condicoes = document.getElementById('inicio-hiper-condicoes');
+      if (hiperLiberado) {
+        const p = Store.progressoCurso(usuario.id, hiperLiberado);
+        const estado = CatalogoCursos.estado(hiperLiberado, usuario, Store.estatisticasCurso(hiperLiberado));
+        document.getElementById('inicio-hiper-selo').textContent = usuario.papel === 'admin' ? 'ACESSO DO PROFESSOR · HIPERCALEMIA' : 'SEU CURSO · HIPERCALEMIA';
+        botao.href = '/api/curso?id=' + HIPER_ID;
+        botao.innerHTML = `${estado.emProducao ? estado.acaoVazia : p.percentual === 100 ? 'Rever curso' : p.feitas > 0 ? 'Continuar curso' : 'Começar curso'} <span aria-hidden="true">→</span>`;
+        condicoes.textContent = p.total ? `Acesso liberado · ${p.feitas} de ${p.total} aulas concluídas` : 'Acesso liberado';
+        condicoes.hidden = false;
+      } else {
+        /* O preço continua vindo da mesma oferta pública usada na venda e matrícula. */
+        fetch('/api/pagamento/oferta', { credentials: 'same-origin', cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            if (!d?.ok) return;
+            /* Confirma também compras recentes, ainda não refletidas no cache da biblioteca. */
+            if (d.acessoLiberado === true) {
+              document.getElementById('inicio-hiper-selo').textContent = 'SEU CURSO · HIPERCALEMIA';
+              botao.href = '/api/curso?id=' + HIPER_ID;
+              botao.innerHTML = 'Acessar curso <span aria-hidden="true">→</span>';
+              condicoes.textContent = 'Acesso liberado';
+              condicoes.hidden = false;
+              return;
+            }
+            if (d.vendasAtivas !== true || !Number.isFinite(d.precoCentavos)) return;
+            condicoes.textContent = `${new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(d.precoCentavos / 100)} · pagamento único · ${d.acessoMeses} meses de acesso`;
+            condicoes.hidden = false;
+          }).catch(() => {});
+      }
+    }
+
+    function cartaoContinuar(c) {
+      const p = Store.progressoCurso(usuario.id, c);
+      const percentual = Math.min(100, Math.max(0, Number(p.percentual) || 0));
+      return `<a class="inicio-continuar-card" href="/api/curso?id=${encodeURIComponent(c.id)}">
+        <span class="inicio-continuar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m8 4 12 8-12 8z"/></svg></span>
+        <div class="inicio-continuar-info"><h3>${UI.escapar(c.titulo)}</h3><p>${p.feitas} de ${p.total} aulas concluídas</p><div class="barra-progresso" role="progressbar" aria-label="Progresso: ${UI.escapar(c.titulo)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percentual}"><span style="width:${percentual}%"></span></div></div>
+        <span class="inicio-continuar-acao">Continuar curso <span aria-hidden="true">→</span></span></a>`;
+    }
 
     function capaHTML(c) {
       if (c.capaImagem) return `<img src="${UI.escapar(c.capaImagem)}" alt="">`;
@@ -147,7 +222,7 @@
       const hipercalemia = c.id === 'fa3c5d8d-94c4-4321-be7a-1cc45741a983';
       const acao = estado.emProducao ? estado.acaoVazia : percentual === 100 ? 'Rever curso' : percentual > 0 ? 'Continuar curso' : 'Começar curso';
       return `
-        <a class="cartao-curso ${resumo ? 'curso-resumo' : 'curso-destaque'}${hipercalemia ? ' cartao-hipercalemia' : ''}" href="/api/curso?id=${encodeURIComponent(c.id)}">
+        <a class="cartao-curso ${resumo ? 'curso-resumo' : 'curso-destaque'}${hipercalemia ? ' cartao-hipercalemia' : ''}${c.id === '36c4246d-1f58-424b-ad07-c494ad7d4bd1' ? ' cartao-morte-encefalica' : ''}${c.id === '1a40ab96-940a-540c-bf89-b3b31a1b3a9d' ? ' cartao-cad' : ''}${c.id === 'ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54' ? ' cartao-gasometria' : ''}" href="/api/curso?id=${encodeURIComponent(c.id)}">
           <div class="capa">
             ${capaHTML(c)}
 
@@ -181,10 +256,10 @@
       document.getElementById('inicio-orientacao').classList.remove('oculto');
     }
 
-    const catalogo = Store.catalogo();
-    if (catalogo.length) {
+    const outrosDisponiveis = catalogo.filter(c => c.id !== HIPER_ID && !CatalogoCursos.estado(c).emProducao);
+    if (outrosDisponiveis.length) {
       document.getElementById('secao-catalogo').classList.remove('oculto');
-      document.getElementById('linha-catalogo').innerHTML = catalogo.map(CatalogoCursos.cartao).join('');
+      document.getElementById('linha-catalogo').innerHTML = outrosDisponiveis.map(CatalogoCursos.cartao).join('');
     }
 
     /* continuar assistindo: curso com progresso > 0 e < 100 */
@@ -193,31 +268,31 @@
       .filter(x => x.p.total && x.p.percentual > 0 && x.p.percentual < 100);
     if (emAndamento.length) {
       document.getElementById('secao-continuar').classList.remove('oculto');
-      document.getElementById('linha-continuar').innerHTML = emAndamento.map(x => cartaoCurso(x.c, true)).join('');
-      const secaoMeus = document.getElementById('secao-meus-cursos');
-      const verCursos = document.getElementById('ver-meus-cursos');
-      document.body.classList.add('tem-continuacao');
-      function mostrarMeusCursos() {
-        secaoMeus.classList.remove('meus-cursos-recolhidos');
-        verCursos.setAttribute('aria-expanded', 'true');
-      }
-      secaoMeus.classList.add('meus-cursos-recolhidos');
-      verCursos.classList.remove('oculto');
-      verCursos.addEventListener('click', () => {
-        mostrarMeusCursos();
-        document.getElementById('titulo-meus-cursos').setAttribute('tabindex', '-1');
-        document.getElementById('titulo-meus-cursos').focus({ preventScroll: true });
-        secaoMeus.scrollIntoView({ block: 'start' });
-      });
-      function abrirCursosPeloLink() {
-        if (location.hash === '#cursos') mostrarMeusCursos();
-      }
-      window.addEventListener('hashchange', abrirCursosPeloLink);
-      abrirCursosPeloLink();
+      document.getElementById('linha-continuar').innerHTML = emAndamento.map(x => cartaoContinuar(x.c)).join('');
     }
 
     /* ---------------------------------------------- divulgação (promo) */
-    const promos = Store.promos();
+    const chave = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const emBreve = [...catalogo, ...meus].filter(c => c.id !== HIPER_ID && CatalogoCursos.estado(c, usuario, Array.isArray(c.modulos) ? Store.estatisticasCurso(c) : {}).emProducao);
+    const cursosConhecidos = [...meus, ...catalogo];
+    const identificarCurso = p => cursosConhecidos.find(c =>
+      chave(c.titulo) === chave(p.titulo) || (p.link && c.urlVendas && p.link === c.urlVendas));
+    const hiperPromo = p => /hipercalemia/.test(chave(p.titulo) + ' ' + chave(p.link));
+    const futurasExtras = [];
+    const promos = Store.promos().filter(p => {
+      if (hiperPromo(p)) return !hiperLiberado && !hiperCatalogo;
+      if (identificarCurso(p)) return false;
+      /* Temas anunciados que ainda não têm estrutura cadastrada. */
+      if (/gasometria|cetoacidose|bradicardia|edema.*pulm/.test(chave(p.titulo))) {
+        futurasExtras.push(p); return false;
+      }
+      return true;
+    });
+    if (emBreve.length || futurasExtras.length) {
+      document.getElementById('secao-em-breve').classList.remove('oculto');
+      const futuroCard = c => `<article class="cartao-curso inicio-futuro${c.id === '1a40ab96-940a-540c-bf89-b3b31a1b3a9d' ? ' cartao-cad' : ''}${c.id === 'ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54' ? ' cartao-gasometria' : ''}"><div class="capa">${capaHTML(c)}</div><div class="info-curso"><span class="curso-acesso">Em produção</span><h3>${UI.escapar(c.titulo)}</h3><p class="descricao">${UI.escapar(c.subtitulo || c.descricao || 'Novos conteúdos em preparação.')}</p><span class="rapido">Em breve disponível</span></div></article>`;
+      document.getElementById('linha-em-breve').innerHTML = emBreve.map(futuroCard).join('') + futurasExtras.map(p => futuroCard({ titulo: p.titulo, subtitulo: p.texto, capaImagem: p.capaImagem, capaEmoji: p.emoji })).join('');
+    }
     const linhaPromo = document.getElementById('linha-promo');
     if (!promos.length) {
       document.getElementById('linha-promo').closest('.secao').classList.add('oculto');
@@ -226,7 +301,7 @@
         <div class="cartao-curso cartao-promo">
           <div class="capa">
             ${p.capaImagem ? `<img src="${p.capaImagem}" alt="">` : `<span class="emoji">${UI.escapar(p.emoji || '🎓')}</span>`}
-            <span class="badge">Em destaque</span>
+            <span class="badge">Novidade</span>
           </div>
           <div class="info-curso">
             <h3>${UI.escapar(p.titulo)}</h3>
@@ -240,6 +315,8 @@
 
     UI.capturarInstalacao();
     UI.navInferior('inicio');
+    }
   </script>
+<script src="js/puxar-atualizar.js?v=1"></script>
 </body>
 </html>

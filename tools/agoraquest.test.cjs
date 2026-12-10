@@ -3382,17 +3382,17 @@ test('migração: Aula 10 prefere o título e não é vinculada sem o curso', as
 /* --------------------------------------------------------------- estático */
 test('estático: páginas, link no app, service worker e ausência do gabarito no cliente', () => {
   const html = fs.readFileSync(path.join(__dirname, '../agoraquest.html'), 'utf8');
-  assert.match(html, /css\/agoraquest\.css\?v=4/);
-  assert.match(html, /js\/agoraquest\.js\?v=5/);
+  assert.match(html, /css\/agoraquest\.css\?v=\d+["']/);
+  assert.match(html, /js\/agoraquest\.js\?v=\d+["']/);
   assert.doesNotMatch(html, /B.*C.*B.*D.*C/);
   assert.doesNotMatch(html, /B.*C.*D.*A.*D/);
   assert.match(html, /img\/agoramed-logo-branco\.png/);
   assert.match(html, /class="aq-logo-escuro"/);
 
   const caderno = fs.readFileSync(path.join(__dirname, '../caderno-erros.html'), 'utf8');
-  assert.match(caderno, /css\/agoraquest\.css\?v=4/);
-  assert.match(caderno, /css\/caderno-erros\.css\?v=3/);
-  assert.match(caderno, /js\/caderno-erros\.js\?v=4/);
+  assert.match(caderno, /css\/agoraquest\.css\?v=\d+["']/);
+  assert.match(caderno, /css\/caderno-erros\.css\?v=\d+["']/);
+  assert.match(caderno, /js\/caderno-erros\.js\?v=\d+["']/);
   assert.match(caderno, /id="cd-review"/);
 
   const js = fs.readFileSync(path.join(__dirname, '../js/agoraquest.js'), 'utf8');
@@ -3432,13 +3432,13 @@ test('estático: páginas, link no app, service worker e ausência do gabarito n
   assert.match(roteador, /'agoraquest-caderno': require\('\.\.\/lib\/rotas\/agoraquest-caderno'\)/);
 
   const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(sw, /agoramed-v103/);
+  assert.match(sw, /agoramed-v\d+/);
   assert.match(sw, /agoraquest\.html/);
   assert.match(sw, /caderno-erros\.html/);
-  assert.match(sw, /css\/agoraquest\.css\?v=4/);
-  assert.match(sw, /js\/agoraquest\.js\?v=5/);
-  assert.match(sw, /css\/caderno-erros\.css\?v=2/);
-  assert.match(sw, /js\/caderno-erros\.js\?v=3/);
+  for (const pagina of [html, caderno]) {
+    const recursos = pagina.match(/(?:css|js)\/(?:agoraquest|caderno-erros)\.(?:css|js)\?v=\d+/g);
+    for (const recurso of recursos) assert.ok(sw.includes(`'${recurso}'`), `Falta no cache: ${recurso}`);
+  }
 
   /* Tema exclusivo do curso de Hipercalemia, escopado por data-aq-tema. */
   assert.match(js, /data\.aqTema = 'hipercalemia'|dataset\.aqTema = 'hipercalemia'/);

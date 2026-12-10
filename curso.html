@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="css/curso.css?v=119">
   <link rel="stylesheet" href="css/dialogos.css?v=56">
 <link rel="stylesheet" href="css/tema-curso.css?v=117">
+<link rel="stylesheet" href="css/cad-curso.css?v=1">
+<link rel="stylesheet" href="css/gasometria-atividades.css?v=1">
+<link rel="stylesheet" href="css/puxar-atualizar.css?v=1">
 </head>
 <body class="pagina-cursos pagina-curso">
 
@@ -62,17 +65,17 @@
           <span class="curso-atividade-acao">Iniciar atividade <b aria-hidden="true">→</b></span>
         </a>
         <a id="curso-agorafarm" class="curso-atividade oculto" href="agorafarm.html">
-          <span class="curso-atividade-selo" aria-hidden="true">Rx</span>
+          <span class="curso-atividade-selo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none"><path d="M10 4a5.66 5.66 0 0 1 8 8l-6 6a5.66 5.66 0 0 1-8-8z"/><path d="m7 7 8 8"/></svg></span>
           <span><small>FARMACOLOGIA · MECÂNICA DA PRESCRIÇÃO</small><strong>AgoraFarm</strong><em>Explore apresentações, calcule doses e pratique a escrita da prescrição.</em></span>
           <span class="curso-atividade-acao">Iniciar atividade <b aria-hidden="true">→</b></span>
         </a>
         <a id="curso-agoraprescreva" class="curso-atividade oculto" href="agoraprescreva-oficina.html">
-          <span class="curso-atividade-selo" aria-hidden="true">Rx</span>
+          <span class="curso-atividade-selo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3M7 7h5M7 11h3M7 16h2"/><path d="m12 12 7-7a1.42 1.42 0 0 1 2 2l-7 7-3 1zM18 6l2 2"/></svg></span>
           <span><small>SIMULAÇÃO CLÍNICA · OFICINA COM 10 CASOS</small><strong>AgoraPrescreva</strong><em>Pratique a prescrição, receba feedback por campo e reavalie cada caso.</em></span>
           <span class="curso-atividade-acao">Iniciar atividade <b aria-hidden="true">→</b></span>
         </a>
         <a id="curso-agoraatenda" class="curso-atividade oculto" href="agoraatenda.html">
-          <span class="curso-atividade-selo" aria-hidden="true">✚</span>
+          <span class="curso-atividade-selo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none"><path d="M5 3v5a4 4 0 0 0 8 0V3M4 3h2M12 3h2M9 12v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="3"/></svg></span>
           <span><small>SIMULAÇÃO CLÍNICA · ATENDIMENTO</small><strong>AgoraAtenda</strong><em>Escolha um caso clínico e conduza o atendimento.</em></span>
           <span class="curso-atividade-acao">Iniciar atividade <b aria-hidden="true">→</b></span>
         </a>
@@ -97,8 +100,9 @@
 
   <script src="js/dialogos.js?v=56"></script>
   <script src="js/tema-curso.js?v=117"></script>
-  <script src="js/store.js?v=118"></script>
-  <script src="js/catalogo-cursos.js?v=83"></script>
+  <script src="js/store.js?v=135"></script>
+  <script src="js/catalogo-cursos.js?v=132"></script>
+  <script src="js/gasometria-curso.js?v=1"></script><script src="js/cad-curso.js?v=1"></script>
   <script type="module">
     await Store.iniciar({ atualizar: new URLSearchParams(location.search).get('atualizar') === '1' });
     const usuario = Store.proteger();
@@ -210,7 +214,10 @@
       }
     }
 
+    if (CadCurso.eh(curso)) await CadCurso.curso(curso);
+    if (GasometriaCurso.eh(curso)) GasometriaCurso.curso(curso);
     UI.navInferior('cursos');
   </script>
+<script src="js/puxar-atualizar.js?v=1"></script>
 </body>
 </html>

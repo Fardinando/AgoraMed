@@ -361,3 +361,15 @@ body[data-aq-tema="hipercalemia"] .aq-state.dominada{color:#6FD9A0;border-color:
 body[data-aq-tema="hipercalemia"] .aq-footer{color:#7E97A1}
 body[data-aq-tema="hipercalemia"] .aq-approval.ok{color:#6FD9A0}
 body[data-aq-tema="hipercalemia"] .aq-approval.warn{color:#FF9B92}
+
+/* Cada segmento é um botão com área de toque confortável. */
+.aq-segments .aq-segment{flex:1;min-width:0;height:32px;padding:12px 0;border:0;background:transparent;cursor:pointer;border-radius:6px;color:inherit}
+.aq-segments .aq-segment span{display:block;width:100%;height:5px;border-radius:999px;background:#E3E7E7}
+.aq-segments .aq-segment.done span{background:var(--aq-teal)}
+.aq-segments .aq-segment.current span{background:var(--aq-gray)}
+.aq-segments .aq-segment:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.aq-segments .aq-segment:hover span{filter:brightness(1.2)}
+body[data-aq-tema="hipercalemia"] .aq-segments .aq-segment{background:transparent}
+body[data-aq-tema="hipercalemia"] .aq-segments .aq-segment span{background:#1C4351}
+body[data-aq-tema="hipercalemia"] .aq-segments .aq-segment.done span{background:#9552D0}
+body[data-aq-tema="hipercalemia"] .aq-segments .aq-segment.current span{background:#B6A0F4}

@@ -1,0 +1,457 @@
+{
+  "version": "2.2",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Primeiro contato: chegou um paciente com suspeita de CAD",
+      "objective": "reconhecer a suspeita de cetoacidose diabética e identificar ameaças imediatas à vida.",
+      "minutes": 44,
+      "lessons": [
+        {
+          "number": 1,
+          "code": "CAD-01.01",
+          "title": "Chegou um paciente com hiperglicemia: quando suspeitar de cetoacidose diabética?",
+          "minutes": 14,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "e1cc6a58-38b1-5fae-994e-d68039fe9dc6"
+        },
+        {
+          "number": 2,
+          "code": "CAD-01.02",
+          "title": "O que é cetoacidose diabética e por que ela ainda pode matar?",
+          "minutes": 12,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "ccd6e5a4-f1e1-5e2c-8d15-2859f5f23c89"
+        },
+        {
+          "number": 3,
+          "code": "CAD-01.03",
+          "title": "Suspeitou de CAD: como avaliar as ameaças imediatas à vida nos primeiros minutos?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "21415333-2e58-5343-b644-9d11d55760d6"
+        }
+      ],
+      "id": "303cd302-5ea3-5b96-9d09-9db321ed20d2"
+    },
+    {
+      "number": 2,
+      "title": "Entendendo os mecanismos da cetoacidose diabética",
+      "objective": "compreender os mecanismos fisiopatológicos que fundamentam as decisões terapêuticas.",
+      "minutes": 72,
+      "lessons": [
+        {
+          "number": 4,
+          "code": "CAD-02.01",
+          "title": "O que acontece quando a insulina se torna insuficiente?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "568073cf-eca8-5370-a4e0-5167166a90d4"
+        },
+        {
+          "number": 5,
+          "code": "CAD-02.02",
+          "title": "Da gordura aos corpos cetônicos: como surge a acidose metabólica?",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "3655cab0-f7ec-5971-928f-cd4f188d2cef"
+        },
+        {
+          "number": 6,
+          "code": "CAD-02.03",
+          "title": "Hiperglicemia e diurese osmótica: por que o paciente perde tanta água e eletrólitos?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "461c3d3a-d47d-582f-bf28-83c94bd10762"
+        },
+        {
+          "number": 7,
+          "code": "CAD-02.04",
+          "title": "O paradoxo do potássio: por que o valor sérico pode enganar?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "5a017bd1-d3ae-5edd-b1f7-21b466354682"
+        }
+      ],
+      "id": "b2d79bf0-af76-5ccf-9f7e-dfca60928094"
+    },
+    {
+      "number": 3,
+      "title": "Investigação, interpretação laboratorial e diagnóstico",
+      "objective": "identificar fatores precipitantes, interpretar exames, confirmar o diagnóstico, classificar a gravidade e reconhecer diagnósticos diferenciais.",
+      "minutes": 112,
+      "lessons": [
+        {
+          "number": 8,
+          "code": "CAD-03.01",
+          "title": "O que desencadeou a cetoacidose? Investigando os fatores precipitantes.",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "5d30e5a3-7463-5e07-bdb5-b657f98bba02"
+        },
+        {
+          "number": 9,
+          "code": "CAD-03.02",
+          "title": "Cetonemia ou cetonúria: como interpretar os corpos cetônicos?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "5113dfbf-9a9c-5071-981d-7f00feeb54ee"
+        },
+        {
+          "number": 10,
+          "code": "CAD-03.03",
+          "title": "Gasometria e ânion gap: como interpretar a acidose da CAD?",
+          "minutes": 22,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "f7be9872-fd8f-5f0c-92fa-8b30242868f8"
+        },
+        {
+          "number": 11,
+          "code": "CAD-03.04",
+          "title": "Sódio corrigido, osmolalidade efetiva e armadilhas laboratoriais.",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "8b401c1c-4484-51a3-b3c5-0ad3b62a73cc"
+        },
+        {
+          "number": 12,
+          "code": "CAD-03.05",
+          "title": "Critérios diagnósticos e gravidade: como confirmar a CAD, classificá-la e definir onde tratar?",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "d893307f-966e-5c0a-bed3-872070b4ef1c"
+        },
+        {
+          "number": 13,
+          "code": "CAD-03.06",
+          "title": "É mesmo cetoacidose diabética? Estado hiperglicêmico hiperosmolar e outras causas de cetose e acidose.",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "f1837c0b-d515-53b1-a11b-1406d6605473"
+        }
+      ],
+      "id": "75636131-565c-57f1-9452-69b8a9401e1a"
+    },
+    {
+      "number": 4,
+      "title": "Mapa terapêutico, fluidoterapia e potássio",
+      "objective": "organizar as prioridades terapêuticas e compreender a reposição de volume e potássio.",
+      "minutes": 88,
+      "lessons": [
+        {
+          "number": 14,
+          "code": "CAD-04.01",
+          "title": "Os primeiros passos do tratamento: o que fazer primeiro e o que precisa esperar?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "7be47e2e-b07c-5261-b84e-0a6eb7fe8fe8"
+        },
+        {
+          "number": 15,
+          "code": "CAD-04.02",
+          "title": "Expansão volêmica inicial: qual solução escolher, quanto administrar e em que velocidade?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "0e2b083d-7eaf-5be6-90ab-eeae5b8878d7"
+        },
+        {
+          "number": 16,
+          "code": "CAD-04.03",
+          "title": "Depois da expansão inicial: como ajustar a fluidoterapia?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "5e8ac280-49ea-57e1-867e-68fe32d77364"
+        },
+        {
+          "number": 17,
+          "code": "CAD-04.04",
+          "title": "Potássio: quando repor, quanto repor e quando adiar a insulina?",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "a8bf631b-cffb-5e31-935e-1cc6eb668f61"
+        },
+        {
+          "number": 18,
+          "code": "CAD-04.05",
+          "title": "Reposição de potássio na prática: concentrações, diluições, velocidades e monitorização.",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "b243a9cf-f671-5539-ab5f-7f700eda450d"
+        }
+      ],
+      "id": "d156476b-5a0e-548b-a7bb-c133b03f5bbc"
+    },
+    {
+      "number": 5,
+      "title": "Insulinoterapia e terapias de exceção",
+      "objective": "compreender a administração da insulina e as indicações das intervenções farmacológicas complementares.",
+      "minutes": 75,
+      "lessons": [
+        {
+          "number": 19,
+          "code": "CAD-05.01",
+          "title": "Insulina intravenosa contínua: como preparar, iniciar e prescrever?",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "051b1fbe-7645-5c63-a830-47a541c4f579"
+        },
+        {
+          "number": 20,
+          "code": "CAD-05.02",
+          "title": "A glicemia começou a cair: como ajustar a insulina e quando acrescentar glicose?",
+          "minutes": 22,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "b50bbbc0-c458-511a-8cd8-c401be61510f"
+        },
+        {
+          "number": 21,
+          "code": "CAD-05.03",
+          "title": "Insulina subcutânea: quando é uma alternativa segura no tratamento da CAD?",
+          "minutes": 15,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "48db46e4-5877-5c49-a7fe-1bdac6fce66b"
+        },
+        {
+          "number": 22,
+          "code": "CAD-05.04",
+          "title": "Bicarbonato e fosfato: quando a reposição é realmente necessária?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "e339e875-591c-5a4f-b9b9-f5529c7a896f"
+        }
+      ],
+      "id": "d9871a34-982a-589d-a875-1a2f594563e7"
+    },
+    {
+      "number": 6,
+      "title": "Monitorização, resolução e transição do cuidado",
+      "objective": "acompanhar a evolução, reconhecer a resolução metabólica e compreender a transição terapêutica.",
+      "minutes": 69,
+      "lessons": [
+        {
+          "number": 23,
+          "code": "CAD-06.01",
+          "title": "Monitorização da CAD: o que acompanhar e como interpretar a evolução?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "c8a732d8-6bd3-5670-bb8a-a875ab4345cc"
+        },
+        {
+          "number": 24,
+          "code": "CAD-06.02",
+          "title": "Quando podemos afirmar que a cetoacidose foi resolvida?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "1c97bd4e-a2e0-5f15-b3c1-1d13bf8f2962"
+        },
+        {
+          "number": 25,
+          "code": "CAD-06.03",
+          "title": "Da insulina intravenosa para a subcutânea: como fazer a transição?",
+          "minutes": 22,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "e4a8a4d1-0d4d-5955-9dce-73aa28c9a214"
+        },
+        {
+          "number": 26,
+          "code": "CAD-06.04",
+          "title": "Depois da crise: alta segura, educação do paciente e prevenção de recorrências.",
+          "minutes": 15,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "058bc401-07f8-5770-b74b-1731e5176e92"
+        }
+      ],
+      "id": "4122daba-1a8c-51c4-b35f-590eabaeb180"
+    },
+    {
+      "number": 7,
+      "title": "Complicações e apresentações especiais",
+      "objective": "reconhecer complicações e adaptar o tratamento às características específicas do paciente.",
+      "minutes": 108,
+      "lessons": [
+        {
+          "number": 27,
+          "code": "CAD-07.01",
+          "title": "Hipoglicemia, hipocalemia e acidose hiperclorêmica: como reconhecer e corrigir complicações do tratamento?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "be2e8b32-e829-55df-9b31-6494a16daf8a"
+        },
+        {
+          "number": 28,
+          "code": "CAD-07.02",
+          "title": "Edema cerebral, edema pulmonar e outras complicações graves: quando suspeitar?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "63127486-0bdc-512c-b60f-e5d04c2c0555"
+        },
+        {
+          "number": 29,
+          "code": "CAD-07.03",
+          "title": "Cetoacidose euglicêmica e inibidores de SGLT2: quando a glicemia engana?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "35787a8f-9cec-5664-9c8e-6cd865a2ab29"
+        },
+        {
+          "number": 30,
+          "code": "CAD-07.04",
+          "title": "CAD em pacientes com doença renal avançada, insuficiência cardíaca e idosos: como adaptar o tratamento?",
+          "minutes": 20,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "be95623d-ae46-5de4-9cbe-703c1918de7e"
+        },
+        {
+          "number": 31,
+          "code": "CAD-07.05",
+          "title": "CAD associada ao estado hiperglicêmico hiperosmolar: quais decisões terapêuticas precisam mudar?",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": true,
+          "id": "9e79c675-0b1b-57a9-bff6-6e0b67bf5ea0"
+        },
+        {
+          "number": 32,
+          "code": "CAD-07.06",
+          "title": "Cetoacidose diabética na gestação: quais particularidades modificam o reconhecimento e o tratamento?",
+          "minutes": 16,
+          "status": "em_preparacao",
+          "referencePending": true,
+          "id": "a13d6e4e-7788-50e5-ace6-5ae5da90985d"
+        }
+      ],
+      "id": "3702756b-5610-5314-92a9-6d799bbc9a80"
+    },
+    {
+      "number": 8,
+      "title": "Da decisão à prescrição e ao atendimento completo",
+      "objective": "integrar os conhecimentos e preparar o aluno para prescrever e participar de atendimentos clínicos simulados.",
+      "minutes": 65,
+      "lessons": [
+        {
+          "number": 33,
+          "code": "CAD-08.01",
+          "title": "Da decisão à prescrição: como transformar o protocolo em uma prescrição médica completa?",
+          "minutes": 25,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "92b3b7d8-2da2-5559-9b6c-400aaaef79e9"
+        },
+        {
+          "number": 34,
+          "code": "CAD-08.02",
+          "title": "O atendimento completo da CAD: da admissão à resolução metabólica.",
+          "minutes": 22,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "8c2200a2-695e-5ac9-8c49-c087985c42c7"
+        },
+        {
+          "number": 35,
+          "code": "CAD-08.03",
+          "title": "Os erros que mais colocam em risco o paciente com cetoacidose diabética.",
+          "minutes": 18,
+          "status": "em_preparacao",
+          "referencePending": false,
+          "id": "998444b3-cac7-56d1-80eb-a0ed70806429"
+        }
+      ],
+      "id": "81353f22-87d1-5538-8549-3fb5864f8649"
+    }
+  ],
+  "cases": [
+    {
+      "number": 1,
+      "code": "CAD-AT-01",
+      "title": "O paciente estável",
+      "challenge": "CAD leve e seleção da abordagem terapêutica"
+    },
+    {
+      "number": 2,
+      "code": "CAD-AT-02",
+      "title": "O paciente desidratado",
+      "challenge": "CAD moderada e reposição volêmica"
+    },
+    {
+      "number": 3,
+      "code": "CAD-AT-03",
+      "title": "O paciente instável",
+      "challenge": "CAD grave e instabilidade hemodinâmica"
+    },
+    {
+      "number": 4,
+      "code": "CAD-AT-04",
+      "title": "O potássio que impede a insulina",
+      "challenge": "Hipocalemia na admissão"
+    },
+    {
+      "number": 5,
+      "code": "CAD-AT-05",
+      "title": "A glicemia que engana",
+      "challenge": "CAD euglicêmica associada a SGLT2"
+    },
+    {
+      "number": 6,
+      "code": "CAD-AT-06",
+      "title": "O paciente nefropata",
+      "challenge": "Doença renal avançada e oligúria"
+    },
+    {
+      "number": 7,
+      "code": "CAD-AT-07",
+      "title": "O paciente cardiopata",
+      "challenge": "Insuficiência cardíaca e risco de congestão"
+    },
+    {
+      "number": 8,
+      "code": "CAD-AT-08",
+      "title": "Duas emergências no mesmo paciente",
+      "challenge": "Apresentação mista de CAD e EHH"
+    },
+    {
+      "number": 9,
+      "code": "CAD-AT-09",
+      "title": "Quando o tratamento complica",
+      "challenge": "Complicações durante o tratamento"
+    },
+    {
+      "number": 10,
+      "code": "CAD-AT-10",
+      "title": "O desafio da resolução e da transição",
+      "challenge": "Resolução metabólica e transição terapêutica"
+    }
+  ],
+  "courseId": "1a40ab96-940a-540c-bf89-b3b31a1b3a9d",
+  "title": "Tratamento da Cetoacidose Diabética em Adultos",
+  "subtitle": "Da fisiopatologia à tomada de decisões no plantão."
+}

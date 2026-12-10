@@ -1,0 +1,21 @@
+/* Escopo exclusivo da segunda dobra aprovada; não altera componentes da plataforma. */
+.jornada-clinica{background:#f7f7fb;color:#07343c;padding:64px 0 56px}
+.jornada-clinica .jornada-conteudo{width:min(1200px,calc(100% - 64px));text-align:center}
+.jornada-clinica .jornada-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#7941ac;margin:0 0 18px}
+.jornada-clinica h2{font:400 clamp(32px,3.5vw,48px)/1.2 var(--fonte-titulos);letter-spacing:-.025em;margin:0;color:#07343c}
+.jornada-clinica h2 em{color:#7941ac;font-weight:400}
+.jornada-clinica .jornada-intro{max-width:850px;margin:22px auto 34px;font-size:18px;line-height:1.65;color:#264d55}
+.jornada-clinica .jornada-etapas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;text-align:left}
+.jornada-clinica .jornada-etapas>li{min-width:0;position:relative;border:1px solid #d9c7eb;border-radius:20px;background:#ffffff55;overflow:visible}
+.jornada-clinica .jornada-etapas>li:not(:last-child)::after{content:'→';position:absolute;right:-27px;top:42%;color:#8649b4;font-size:28px;line-height:1}
+.jornada-clinica .jornada-arte{aspect-ratio:1;height:auto;margin:12px 12px 0;background-image:url('../img/hipercalemia-jornada-clinica.jpg');background-size:300% 100%;background-repeat:no-repeat;border-radius:14px}
+.jornada-clinica .jornada-arte-risco{background-position:left center}
+.jornada-clinica .jornada-arte-conduta{background-position:center center}
+.jornada-clinica .jornada-arte-resposta{background-position:right center}
+.jornada-clinica .jornada-etapa-texto{padding:10px 24px 26px}
+.jornada-clinica .jornada-numero{color:#7941ac;font-size:19px;font-weight:700}
+.jornada-clinica h3{font:400 clamp(23px,2.1vw,29px)/1.25 var(--fonte-titulos);letter-spacing:-.025em;margin:8px 0 10px;color:#07343c}
+.jornada-clinica .jornada-etapa-texto p{color:#264d55;font-size:17px;line-height:1.55;margin:0}
+.jornada-clinica .jornada-fecho{font:400 clamp(21px,2.1vw,28px)/1.45 var(--fonte-titulos);color:#07343c;margin:30px 0 0}
+
+@media(max-width:760px){.jornada-clinica{padding:44px 0}.jornada-clinica .jornada-conteudo{width:calc(100% - 36px)}.jornada-clinica h2{font-size:32px}.jornada-clinica .jornada-eyebrow{font-size:11px}.jornada-clinica .jornada-intro{font-size:16px;margin:20px auto 26px}.jornada-clinica .jornada-etapas{grid-template-columns:1fr;gap:26px;max-width:440px;margin-inline:auto}.jornada-clinica .jornada-arte{height:auto}.jornada-clinica .jornada-etapas>li:not(:last-child)::after{content:'↓';top:auto;bottom:-26px;left:50%;right:auto;font-size:23px;transform:translateX(-50%)}.jornada-clinica .jornada-etapa-texto{padding:10px 22px 24px}.jornada-clinica h3{font-size:27px}.jornada-clinica .jornada-fecho{margin-top:26px;font-size:23px}}

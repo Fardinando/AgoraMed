@@ -1,30 +1,53 @@
 'use strict';
 (() => {
-  const abrir = document.querySelector('#demo-abrir');
-  const questao = document.querySelector('#demo-questao');
+  const form = document.querySelector('#demo-form');
+  const confirmar = document.querySelector('#demo-confirmar');
   const feedback = document.querySelector('#demo-feedback');
-  const botoes = [...document.querySelectorAll('[data-demo-choice]')];
-  if (!abrir || !questao || !feedback || !botoes.length) return;
+  const resultado = document.querySelector('#demo-resultado');
+  const instrucao = document.querySelector('#demo-instrucao');
+  if (!form || !confirmar || !feedback || !resultado) return;
 
-  const correta = 'C';
-  const devolutiva = 'O paciente com potássio de 5,3 mEq/L, doença renal crônica estável, ECG sem alterações, diurese preservada e valores semelhantes nos últimos meses apresenta a menor urgência relativa. A cronicidade e a estabilidade reduzem a necessidade de redução imediata, embora ainda exijam reavaliação e seguimento. Os demais cenários combinam hipercalemia grave, comprometimento elétrico ou risco de elevação rápida.';
+  const alternativas = [...form.querySelectorAll('input[name="demo-resposta"]')];
+  let confirmada = false;
+  let aberta = false;
 
-  abrir.addEventListener('click', () => {
-    questao.hidden = false;
-    abrir.setAttribute('aria-expanded', 'true');
-    abrir.hidden = true;
-    window.AgoraFunil?.track('sample_open', 'demonstracao');
+  form.addEventListener('change', () => {
+    if (confirmada) return;
+    confirmar.disabled = !alternativas.some(input => input.checked);
+    alternativas.forEach(input => input.closest('label').classList.toggle('selecionada', input.checked));
+    if (!aberta) {
+      aberta = true;
+      window.AgoraFunil?.track('sample_open', 'demonstracao');
+    }
   });
 
-  botoes.forEach((botao) => botao.addEventListener('click', () => {
-    const escolha = botao.dataset.demoChoice;
-    botoes.forEach((item) => {
-      item.disabled = true;
-      if (item.dataset.demoChoice === correta) item.classList.add('resposta-correta');
-      if (item === botao && escolha !== correta) item.classList.add('escolhida-errada');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const escolha = alternativas.find(input => input.checked);
+    if (confirmada || !escolha) return;
+    confirmada = true;
+    alternativas.forEach(input => {
+      input.disabled = true;
+      const label = input.closest('label');
+      const estado = label.querySelector('.quest-venda-estado');
+      label.classList.remove('selecionada');
+      if (input.value === 'B') {
+        label.classList.add('resposta-correta');
+        estado.textContent = input.checked ? 'Sua resposta · correta' : 'Alternativa correta';
+      } else if (input.checked) {
+        label.classList.add('escolhida-errada');
+        estado.textContent = 'Sua resposta · incorreta';
+      }
     });
-    feedback.innerHTML = `<strong>${escolha === correta ? 'Isso. A alternativa C é a correta.' : 'Vamos revisar. A alternativa correta é C.'}</strong><span>${devolutiva}</span>`;
+    confirmar.disabled = true;
+    confirmar.textContent = 'Resposta confirmada';
+    if (instrucao) instrucao.textContent = 'Confira o feedback e a análise das alternativas abaixo.';
+    resultado.textContent = escolha.value === 'B'
+      ? 'Você acertou. A alternativa B é a correta.'
+      : `Você escolheu a alternativa ${escolha.value}. Vamos revisar: a correta é B.`;
     feedback.hidden = false;
+    resultado.focus({preventScroll: true});
+    resultado.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
     window.AgoraFunil?.track('sample_answer', 'demonstracao');
-  }));
+  });
 })();

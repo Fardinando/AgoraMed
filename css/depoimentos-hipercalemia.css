@@ -1,0 +1,54 @@
+
+#depoimentos-editorial{--ee-violeta:#7c4db0;--ee-petroleo:#103740;--ee-luz:#f4f4fa;position:relative;isolation:isolate;overflow:hidden;padding:60px 38px 36px;color:var(--ee-petroleo);background:radial-gradient(ellipse at 3% 0%,#bba2d43d,transparent 42%),radial-gradient(ellipse at 100% 95%,#93c9cd40,transparent 43%),linear-gradient(135deg,#eeedf6,#fcfcfe 55%,#eef5f6);font:400 15px/1.7 Manrope,Arial,sans-serif}
+#depoimentos-editorial *{box-sizing:border-box}
+#depoimentos-editorial::before{content:'';position:absolute;z-index:-1;width:780px;height:780px;border:1px solid #af8acb4a;border-radius:50%;top:-650px;left:-220px;box-shadow:0 0 0 30px #9b7ab40a,0 0 0 64px #9b7ab408}
+#depoimentos-editorial::after{content:'';position:absolute;z-index:-1;width:800px;height:800px;border:1px solid #8fbbbf50;border-radius:50%;right:-540px;bottom:-450px;box-shadow:0 0 0 30px #82afb515,0 0 0 65px #82afb50a}
+#depoimentos-editorial .ee-header{text-align:center;max-width:850px;margin:0 auto 34px}
+#depoimentos-editorial .ee-eyebrow{display:flex;align-items:center;justify-content:center;gap:18px;font-size:10px;letter-spacing:.28em;color:#785397;margin:0 0 16px;font-weight:700}
+#depoimentos-editorial .ee-eyebrow:before,#depoimentos-editorial .ee-eyebrow:after{content:'';height:1px;width:70px;background:linear-gradient(90deg,transparent,#a78cbc)}
+#depoimentos-editorial .ee-eyebrow:after{transform:rotate(180deg)}
+#depoimentos-editorial h2{font:400 clamp(29px,4.2vw,47px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:-.03em;margin:0 0 15px;color:#14323b}
+#depoimentos-editorial h2 em{font-weight:400;color:var(--ee-violeta)}
+#depoimentos-editorial .ee-intro{margin:0 auto;color:#58666f;font-size:13px;max-width:640px}
+#depoimentos-editorial .ee-card{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(225px,.83fr) minmax(0,1.45fr);background:linear-gradient(125deg,#fff,#fbfbfe);border:1px solid #ffffff;border-radius:26px;box-shadow:0 25px 65px -26px #173c4159,0 2px 5px #51385c0b;position:relative}
+#depoimentos-editorial .ee-portrait{position:relative;height:510px;min-height:510px;align-self:start;background:#090c11;border-radius:25px 0 0 25px;overflow:hidden}
+#depoimentos-editorial .ee-portrait>img{width:100%;height:100%;object-fit:cover;object-position:47% 28%;position:absolute;inset:0}
+#depoimentos-editorial .ee-portrait:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#141128ed 0%,#17162a00 53%);pointer-events:none}
+#depoimentos-editorial .ee-identidade{position:absolute;z-index:1;left:20px;right:20px;bottom:23px;background:linear-gradient(110deg,#fffffff5,#f5f1f9ed);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:15px;padding:18px 18px;box-shadow:0 8px 25px #0003;display:flex;gap:13px;align-items:center}
+#depoimentos-editorial .ee-insignia{width:31px;height:42px;display:flex;align-items:center;color:#865cb0;border-right:1px solid #c8b7d6;padding-right:11px;flex:none}
+#depoimentos-editorial .ee-insignia i{width:20px;height:26px}
+#depoimentos-editorial .ee-identidade strong{display:block;color:#142e37;font-weight:700;font-size:15px;line-height:1.45}
+#depoimentos-editorial .ee-identidade span{display:block;color:#694487;font-size:12px;line-height:1.7;font-weight:600}
+#depoimentos-editorial .ee-identidade small{display:block;color:#5e6871;font-size:11px;line-height:1.6}
+#depoimentos-editorial .ee-content{padding:35px 36px 28px;min-width:0}
+#depoimentos-editorial .ee-context{font-size:9px;letter-spacing:.17em;color:#6a5b7e;margin:0 0 15px;line-height:1.8;font-weight:700}
+#depoimentos-editorial .ee-quote{position:relative;padding-left:0;margin:0 0 20px;font:400 clamp(25px,3.5vw,39px)/1.23 'Playfair Display',Georgia,serif;color:var(--ee-petroleo);letter-spacing:-.025em}
+#depoimentos-editorial .ee-quote:before{content:'“';display:block;font:400 66px/.7 'Playfair Display',Georgia,serif;color:#9564b9;margin:0 0 6px}
+#depoimentos-editorial .ee-quote em{color:var(--ee-violeta);font-weight:400}
+#depoimentos-editorial .ee-support{color:#52616b;font-size:13px;line-height:1.85;margin:0 0 22px}
+#depoimentos-editorial .ee-highlight{padding:15px 17px 15px 21px;position:relative;border-radius:0 12px 12px 0;background:linear-gradient(100deg,#eee7f6,#f2f5f8);margin:0 0 22px;color:#533d71;font:italic 400 19px/1.5 'Playfair Display',Georgia,serif}
+#depoimentos-editorial .ee-highlight:before{content:'';width:3px;position:absolute;left:0;top:14px;bottom:14px;background:#9470ba;border-radius:4px}
+#depoimentos-editorial details{margin:0}
+#depoimentos-editorial .ee-toggle{cursor:pointer;list-style:none;display:flex;justify-content:center;gap:15px;align-items:center;padding:12px 17px;min-height:46px;border:1px solid #a28ab7;border-radius:9px;color:#67418d;font-size:12px;font-weight:700;background:#fff;transition:background .2s}
+#depoimentos-editorial .ee-toggle:hover{background:#f4edf9}
+#depoimentos-editorial .ee-toggle:focus-visible{outline:3px solid #b79acb;outline-offset:3px}
+#depoimentos-editorial .ee-toggle::-webkit-details-marker{display:none}
+#depoimentos-editorial .ee-arrow{font-size:17px;font-weight:400}
+#depoimentos-editorial .ee-toggle[aria-expanded="true"] .ee-arrow{transform:rotate(180deg)}
+#depoimentos-editorial .ee-full{font-size:13px;line-height:1.9;color:#415762}
+#depoimentos-editorial .ee-full p{margin:19px 0 0}
+#depoimentos-editorial .ee-note{text-align:center;font-size:11px;color:#586771;margin:22px auto 0;max-width:750px}
+@media(max-width:600px){#depoimentos-editorial{padding:35px 18px 25px}#depoimentos-editorial .ee-header{margin-bottom:25px}#depoimentos-editorial .ee-eyebrow{font-size:9px;letter-spacing:.2em;gap:12px}#depoimentos-editorial .ee-eyebrow:before,#depoimentos-editorial .ee-eyebrow:after{width:36px}#depoimentos-editorial h2{font-size:32px}#depoimentos-editorial .ee-intro{font-size:12px}#depoimentos-editorial .ee-card{grid-template-columns:1fr;border-radius:21px}#depoimentos-editorial .ee-portrait{height:310px;min-height:0;border-radius:20px 20px 0 0}#depoimentos-editorial .ee-portrait>img{object-position:center 23%}#depoimentos-editorial .ee-identidade{left:17px;right:17px;bottom:15px;padding:12px 15px}#depoimentos-editorial .ee-identidade strong{font-size:16px}#depoimentos-editorial .ee-content{padding:26px 23px}#depoimentos-editorial .ee-quote{font-size:31px}#depoimentos-editorial .ee-context{font-size:9px}#depoimentos-editorial .ee-support{font-size:13px}#depoimentos-editorial .ee-note{font-size:11px}}
+
+#depoimentos-editorial .ee-toggle{width:100%;font-family:inherit}
+#depoimentos-editorial .ee-integral{max-width:1100px;margin:22px auto 0;padding:30px 38px;background:#fff;border:1px solid #e3dbea;border-radius:20px;box-shadow:0 12px 35px -24px #193b4155}
+#depoimentos-editorial .ee-integral[hidden]{display:none}
+#depoimentos-editorial .ee-integral h3{font:400 26px/1.3 'Playfair Display',Georgia,serif;color:#103740;margin:0}
+#depoimentos-editorial .ee-integral .ee-full{max-width:800px;margin:auto}
+@media(max-width:600px){#depoimentos-editorial .ee-integral{padding:25px 23px}}
+
+#depoimentos-editorial .ee-isaque{margin-top:35px}
+#depoimentos-editorial .ee-isaque .ee-portrait>img{object-position:50% 44%}
+
+#depoimentos-editorial .ee-header{background:transparent;border:0;padding:0;display:block}
+#depoimentos-editorial .ee-card{align-items:start}

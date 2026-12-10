@@ -62,6 +62,8 @@
   let revisao = 0;
   let meta = {};
   let escolha = null;
+  let questaoVisivel = null;
+  let rascunhos = {};
   let busy = false;
   let pending = null;
   let histItens = [];
@@ -121,6 +123,8 @@
   }
 
   function aplicar(dados, acao) {
+    questaoVisivel = null;
+    if (acao === 'start') rascunhos = {};
     conteudo = dados.content || null;
     estado = dados.state || null;
     revisao = Number(dados.revision) || 0;
@@ -250,7 +254,7 @@
       focar(acao);
       return;
     }
-    const i = indice(estado);
+    const i = questaoVisivel === null ? indice(estado) : questaoVisivel;
     if (i >= totalQuestoes()) {
       renderResultado(acao);
       focar(acao);
@@ -279,25 +283,27 @@
     const total = totalQuestoes();
     const q = conteudo.questions[i];
     const a = estado.answers[i];
-    const respondida = !!(a && !a.seen);
-    escolha = null;
+    const respondida = !!a;
+    const aguardando = i > indice(estado);
+    escolha = rascunhos[i] || null;
 
     const segmentos = conteudo.questions.map((_, j) => {
-      const r = estado.answers[j];
-      const feito = !!(r && r.seen);
-      const atual = j === i && !feito;
-      return '<span class="' + (feito ? 'done' : atual ? 'current' : '') + '"></span>';
+      const feito = !!estado.answers[j];
+      const atual = j === i;
+      return '<button type="button" class="aq-segment' + (feito ? ' done' : '') + (atual ? ' current' : '') +
+        '" data-question="' + j + '" aria-label="Questão ' + (j + 1) + (feito ? ', respondida' : ', não respondida') +
+        '"' + (atual ? ' aria-current="step"' : '') + ' title="Ir para a questão ' + (j + 1) + '"><span aria-hidden="true"></span></button>';
     }).join('');
 
-    const opcoes = '<fieldset class="aq-options"' + (respondida ? ' disabled' : '') + ' aria-label="Alternativas">' +
+    const opcoes = '<fieldset class="aq-options"' + (respondida || aguardando ? ' disabled' : '') + ' aria-label="Alternativas">' +
       '<legend class="sr-only">Escolha uma alternativa</legend>' +
       ['A', 'B', 'C', 'D'].map((letra) => {
-        const marcada = respondida && a.choice === letra;
+        const marcada = respondida ? a.choice === letra : escolha === letra;
         const correta = respondida && q.correctChoice === letra;
         const errada = respondida && marcada && !correta;
         return '<label class="aq-option' + (correta ? ' correct' : '') + (errada ? ' wrong' : '') + '">' +
           '<input type="radio" name="aq-choice" value="' + letra + '"' +
-          (marcada ? ' checked' : '') + (respondida ? ' disabled' : '') + '>' +
+          (marcada ? ' checked' : '') + (respondida || aguardando ? ' disabled' : '') + '>' +
           '<span class="aq-letter">' + letra + '</span>' +
           '<span>' + esc(q.choices[letra]) + '</span></label>';
       }).join('') + '</fieldset>';
@@ -330,10 +336,12 @@
         (i === total - 1 ? 'Ver resultado' : 'Próxima questão') + ' →</button>' +
         '<button type="button" class="aq-btn ghost" data-notebook>Caderno de erros</button>' +
         '</div></section>';
+    } else if (aguardando) {
+      corpo = '<p class="aq-selection">Você pode consultar esta questão. Para confirmar respostas, continue pela questão ' + (indice(estado) + 1) + '.</p><div class="aq-actions"><button type="button" class="aq-btn primary" data-question="' + indice(estado) + '">Continuar de onde parei →</button></div>';
     } else {
       corpo = '<p class="aq-selection" data-selection>Selecione uma alternativa para confirmar.</p>' +
         '<div class="aq-actions">' +
-        '<button type="button" class="aq-btn primary" data-confirm disabled>Confirmar resposta</button>' +
+        '<button type="button" class="aq-btn primary" data-confirm' + (escolha ? '' : ' disabled') + '>Confirmar resposta</button>' +
         '<button type="button" class="aq-btn ghost" data-history>Histórico</button>' +
         '</div>';
     }
@@ -341,7 +349,7 @@
     raiz.innerHTML = '<section class="aq-card">' +
       '<div class="aq-progress-top"><span>QUESTÃO <strong>' + (i + 1) + '</strong> DE ' + total + '</span>' +
       '<span>' + vistas(estado) + ' CONFIRMADA' + (vistas(estado) === 1 ? '' : 'S') + '</span></div>' +
-      '<div class="aq-segments" role="progressbar" aria-label="Progresso da prática" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="' + (i + 1) + '">' + segmentos + '</div>' +
+      '<nav class="aq-segments" aria-label="Navegar entre as questões">' + segmentos + '</nav>' +
       '<p class="aq-eyebrow">' + esc(q.competency || 'CASO CLÍNICO') + '</p>' +
       '<h2 class="aq-question-title">' + esc(q.title) + '</h2>' +
       '<div class="aq-stem">' + enunciado(q) + '</div>' +
@@ -492,6 +500,7 @@
     const input = e.target.closest('input[name="aq-choice"]');
     if (!input) return;
     escolha = input.value;
+    rascunhos[questaoVisivel === null ? indice(estado) : questaoVisivel] = escolha;
     const selecao = raiz.querySelector('[data-selection]');
     if (selecao) selecao.textContent = 'Selecionada: ' + escolha;
     const confirmar = raiz.querySelector('[data-confirm]');
@@ -501,6 +510,14 @@
   raiz.addEventListener('click', (e) => {
     const alvo = e.target.closest('button');
     if (!alvo || !raiz.contains(alvo)) return;
+    if (alvo.matches('[data-question]')) {
+      if (busy) return;
+      const destino = Number(alvo.dataset.question);
+      if (!Number.isInteger(destino) || destino < 0 || destino >= totalQuestoes()) return;
+      questaoVisivel = destino;
+      render('navigate');
+      return;
+    }
     if (alvo.matches('[data-start]')) { enviar('start'); return; }
     if (alvo.matches('[data-confirm]')) {
       if (busy) return;
@@ -508,7 +525,13 @@
       enviar('answer', { choice: escolha });
       return;
     }
-    if (alvo.matches('[data-next]')) { enviar('next'); return; }
+    if (alvo.matches('[data-next]')) {
+      if (busy) return;
+      if (questaoVisivel !== null && questaoVisivel < indice(estado)) {
+        questaoVisivel++; render('navigate');
+      } else enviar('next');
+      return;
+    }
     if (alvo.matches('[data-restart]')) { abrirDialogo(document.getElementById('restart-dialog')); return; }
     if (alvo.matches('[data-history]')) { abrirHistorico(); return; }
     if (alvo.matches('[data-notebook]')) { abrirCaderno(); return; }

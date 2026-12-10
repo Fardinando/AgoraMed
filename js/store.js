@@ -292,7 +292,7 @@ const Store = (() => {
 
   function progressoCurso(userId, curso) {
     let total = 0, feitas = 0;
-    (curso.modulos || []).forEach((m) => (m.aulas || []).forEach((a) => { total++; if (estaConcluida(userId, a.id)) feitas++; }));
+    (curso.modulos || []).forEach((m) => (m.aulas || []).forEach((a) => { if(curso.id==='1a40ab96-940a-540c-bf89-b3b31a1b3a9d'&&!a.streamUid&&!a.youtubeId&&!a.atividade)return; total++; if (estaConcluida(userId, a.id)) feitas++; }));
     return { total, feitas, percentual: total ? Math.round(feitas / total * 100) : 0 };
   }
 
@@ -425,8 +425,16 @@ const Store = (() => {
     return { id: null, nome: file.name, envio: r.envio };
   }
 
+  /* Só invalida o cache de leitura; sessão, respostas e progresso salvo permanecem. */
+  function prepararAtualizacao() {
+    if (pendentes.size) return false;
+    versaoSessao++; // Leituras antigas em andamento não podem repor o cache removido.
+    limparCache();
+    return true;
+  }
+
   return {
-    uid,
+    uid, prepararAtualizacao,
     usuarioAtual, iniciar, entrar, cadastrar, sair, proteger,
     esqueciSenha, redefinirSenha,
     usuarios, matriculas, cursosDoAluno, cursosAcessiveisDoAluno, gerenciarAluno, progressoAluno, rankingAlunos, statusAvisos, testarAvisos,

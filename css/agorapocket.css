@@ -1,0 +1,50 @@
+.agorapocket {
+  margin-block: 14px 4px;
+  background: linear-gradient(110deg, #113944, #0d2934);
+  border: 1px solid #467382;
+  border-inline-start: 3px solid #88c1cd;
+  border-radius: 13px;
+  padding: 13px;
+}
+.agorapocket[hidden], .agorapocket [hidden] { display: none; }
+.agorapocket-linha { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.agorapocket-capa { width: 132px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #47717b; border-radius: 7px; }
+.agorapocket-intro { flex: 1 1 130px; }
+.agorapocket-intro h2 { font: 700 1.18rem/1.2 var(--fonte, system-ui, sans-serif); margin: 0 0 5px; color: #f1f7fa; }
+.agorapocket-intro p { font-size: .9rem; color: #c2d9e3; margin: 0; }
+.agorapocket-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.agorapocket-acoes .btn { white-space: nowrap; min-height: 44px; }
+.agorapocket-texto { border-top: 1px solid #467382; margin-top: 14px; padding: 15px 4px 4px; color: #dcecf2; }
+.agorapocket-texto h3 { margin: 0 0 12px; font-size: 1rem; color: #f1f7fa; }
+.agorapocket-texto dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0; }
+.agorapocket-texto dt { font-weight: 700; color: #f1f7fa; }
+.agorapocket-texto dd { margin: 4px 0 0; line-height: 1.5; }
+.agorapocket-nota { margin: 15px 0 0; color: #bdceda; font-size: .83rem; }
+.agorapocket-player {
+  width: min(920px, calc(100% - 32px), calc((100dvh - 100px) * 16 / 9));
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #467382;
+  border-radius: 15px;
+  background: #0e2934;
+  color: #f1f7fa;
+}
+.agorapocket-player::backdrop { background: rgb(2 11 18 / 78%); }
+.agorapocket-player header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; gap: 12px; }
+.agorapocket-player h2 { margin: 0; font-size: 1.25rem; }
+.agorapocket-player header p { margin: 4px 0 0; color: #c2d9e3; font-size: .88rem; }
+.agorapocket-player form { margin: 0; }
+.agorapocket-player .btn { min-height: 44px; }
+.agorapocket-video { aspect-ratio: 16 / 9; background: #06151d; }
+.agorapocket-video > div { height: 100%; display: grid; place-content: center; text-align: center; gap: 12px; }
+.agorapocket-video > div:has(iframe) { display: block; }
+html:has(.agorapocket-player[open]) { overflow: hidden; }
+@media (max-width: 600px) {
+  .agorapocket-capa { width: 105px; }
+  .agorapocket-acoes { width: 100%; }
+  .agorapocket-acoes .btn { flex: 1; }
+  .agorapocket-texto dl { grid-template-columns: minmax(0, 1fr); }
+  .agorapocket-player { width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; }
+}

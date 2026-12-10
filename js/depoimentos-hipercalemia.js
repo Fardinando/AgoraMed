@@ -1,0 +1,2 @@
+
+(()=>{const root=document.getElementById('depoimentos-editorial');root.querySelectorAll('.ee-toggle').forEach(button=>{const panel=root.querySelector('#'+button.getAttribute('aria-controls'));button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.hidden=!open;button.querySelector('.ee-toggle-label').textContent=open?'Recolher depoimento':'Ler depoimento completo';});});})();

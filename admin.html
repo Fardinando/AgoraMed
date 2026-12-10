@@ -417,6 +417,11 @@
                     ${a.atividade ? `<div class="editor-atividade"><span class="editor-tipo interativa">${tipoAula(a)}</span><p>Atividade interativa vinculada ao curso.</p></div>` : `<label class="editor-campo" for="aula-provedor-${i}-${j}"><span>Hospedagem do vídeo</span><select id="aula-provedor-${i}-${j}" data-video-provedor data-mod="${i}" data-aula="${j}"><option value="youtube" ${(a.videoProvedor||(a.streamUid?'cloudflare':'youtube'))==='youtube'?'selected':''}>YouTube</option><option value="cloudflare" ${(a.videoProvedor||(a.streamUid?'cloudflare':'youtube'))==='cloudflare'?'selected':''}>Cloudflare Stream</option></select></label><label class="editor-campo ${(a.videoProvedor||(a.streamUid?'cloudflare':'youtube'))==='cloudflare'?'oculto':''}" for="aula-video-${i}-${j}"><span>Link ou ID do YouTube</span><input id="aula-video-${i}-${j}" data-mod="${i}" data-aula="${j}" data-campo="youtubeId" value="${UI.escapar(a.youtubeId || '')}" placeholder="Ex.: aBc123XyZ_4"><small>Cole o link do YouTube ou o ID do vídeo.</small></label><label class="editor-campo ${(a.videoProvedor||(a.streamUid?'cloudflare':'youtube'))==='cloudflare'?'':'oculto'}" for="aula-stream-${i}-${j}"><span>Link ou ID do Cloudflare Stream</span><input id="aula-stream-${i}-${j}" data-mod="${i}" data-aula="${j}" data-campo="streamUid" value="${UI.escapar(a.streamUid || '')}" placeholder="Cole o link do Stream ou o ID de 32 caracteres"><small>Copie o link do vídeo no Cloudflare Stream ou seu ID. Ative URLs assinadas e restrinja os domínios à AgoraMed.</small></label>`}
                     <label class="editor-campo" for="aula-duracao-${i}-${j}"><span>${a.atividade ? 'Duração ou etapas' : 'Duração'}</span><input id="aula-duracao-${i}-${j}" data-mod="${i}" data-aula="${j}" data-campo="duracao" value="${UI.escapar(a.duracao || '')}" placeholder="${a.atividade ? 'Ex.: 9 etapas + fechamento' : 'Ex.: 14:20'}"></label>
                   </div></section>
+                  ${a.atividade ? '' : `<section class="editor-secao"><h3>Thumbnail da aula</h3>
+                    <label class="editor-campo"><span>Selecionar imagem</span><input type="file" accept="image/jpeg,image/png,image/webp" data-thumbnail-aula data-mod="${i}" data-aula="${j}"></label>
+                    <p>JPG, PNG ou WebP. Formato recomendado: 16:9. Deixe o centro sem texto para o botão de play. A imagem é aplicada ao salvar.</p>
+                    ${a.thumbnailUrl ? `<img src="${UI.escapar(a.thumbnailUrl)}" alt="Prévia da thumbnail" width="240" style="max-width:100%;height:auto">` : ''}
+                  </section>`}
                   <section class="editor-secao editor-materiais"><div class="materiais-cab"><div><h3>Materiais de apoio <span class="pdf-quantidade">${(a.pdfs||[]).length}</span></h3><p>Adicione um ou mais PDFs, com até 50 MB por arquivo.</p></div><div><button type="button" class="btn pequeno secundario" data-acao="escolher-pdfs" data-mod="${i}" data-aula="${j}">＋ Adicionar PDFs</button><input type="file" accept="application/pdf,.pdf" multiple class="oculto" data-acao="add-pdf" data-mod="${i}" data-aula="${j}"></div></div>
                   ${(a.pdfs || []).length ? `<ul class="editor-pdfs">${a.pdfs.map((p,k)=>`<li><span class="editor-pdf-icone">PDF</span><span class="nome">${UI.escapar(p.nome)}</span><button type="button" class="editor-remover" data-acao="rm-pdf" data-mod="${i}" data-aula="${j}" data-pdf="${k}">Remover</button></li>`).join('')}</ul>` : '<p class="editor-vazio">Nenhum material anexado a esta aula.</p>'}</section>
                   <div class="aula-rodape"><button type="button" class="editor-remover" data-acao="rm-aula" data-mod="${i}" data-aula="${j}">Remover aula</button></div>
@@ -460,6 +465,20 @@
       const arquivos = Array.from(inp.files);
       inp.value = '';
       if (!arquivos.length) return;
+      if(inp.hasAttribute('data-thumbnail-aula')){
+        lendoArquivos++; atualizarSalvar();
+        try {
+          const f=arquivos[0];
+          if(!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('Escolha uma imagem em JPG, PNG ou WebP.');
+          const imagem=await Store.comprimirImagem(f,1280);
+          if(ed===alvo&&ed.modulos.some(m=>m.aulas.includes(a))){
+            a.thumbnailUrl=imagem; modelo.marcar(); pintarModulos();
+            estadoEditor('Thumbnail selecionada. Salve as alterações para publicá-la.');
+          }
+        } catch(err){await UI.avisar(err.message);}
+        finally{lendoArquivos--; atualizarSalvar();}
+        return;
+      }
       let adicionados = 0, falhas = 0;
       lendoArquivos++; atualizarSalvar();
       try {

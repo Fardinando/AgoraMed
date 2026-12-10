@@ -29,3 +29,6 @@ sedativos_transcript/
 supabase/.temp/
 .vercel
 .env*
+
+# Materiais de acesso restrito ficam no bucket privado do Supabase.
+lib/assets/*.pdf

@@ -1,0 +1,23 @@
+/* Escopo restrito à gasometria: não altera os cartões dos demais cursos. */
+.curso-gasometria-atividades .curso-atividade{border-color:#d68b96;background:linear-gradient(120deg,#3a293480,#102f38)}
+.curso-gasometria-atividades .curso-atividade-selo{border-color:#d68b96;background:#3a2934;color:#efbdc4}
+.curso-gasometria-atividades .curso-atividade :is(small,.curso-atividade-acao){color:#efbdc4}
+.curso-gasometria-atividades .curso-atividade:is(:hover,:focus-visible){background:#efbdc4;border-color:#efbdc4;color:#192334}
+.curso-gasometria-atividades .curso-atividade:is(:hover,:focus-visible) :is(small,em,.curso-atividade-acao,.curso-atividade-selo){color:inherit}
+.curso-gasometria-atividades .curso-atividade:is(:hover,:focus-visible) .curso-atividade-selo{background:transparent;border-color:currentColor}
+.gas-recurso{max-width:1050px;padding-block:32px 70px;min-height:72vh}
+.gas-recurso h1{font:400 clamp(34px,5vw,56px)/1.2 'Playfair Display',Georgia,serif;margin:24px 0 16px}
+.gas-recurso .gas-intro{color:#c4d5df;max-width:720px;line-height:1.8}
+.gas-recurso .gas-painel{margin:28px 0;padding:28px;border:1px solid #d68b96;border-radius:16px;background:linear-gradient(120deg,#3a293480,#102f38)}
+.gas-recurso .gas-painel h2{font-size:1.25rem;margin:0 0 14px}
+.gas-recurso .gas-painel p{line-height:1.8;color:#c4d5df}
+.gas-recurso .gas-status{display:inline-block;color:#efbdc4;border:1px solid #a66d7a;border-radius:7px;padding:6px 10px;margin-bottom:20px;font-size:.8rem}
+.gas-recurso .gas-modos{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.gas-recurso .gas-modos button{font:inherit;padding:12px 22px;border:1px solid #d68b96;border-radius:10px;background:transparent;color:#efbdc4;cursor:pointer}
+.gas-recurso .gas-modos button[aria-pressed=true]{background:#efbdc4;color:#192334}
+.gas-recurso .gas-etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.gas-recurso .gas-etapas article{border:1px solid #456975;border-radius:12px;padding:22px;background:#0a2b35}
+.gas-recurso .gas-etapas h3{font-size:1rem;margin:0 0 12px;color:#efbdc4}
+.gas-recurso .gas-voltar{display:inline-block;margin-top:16px;padding:12px 18px;border:1px solid #d68b96;border-radius:10px;color:#efbdc4;text-decoration:none}
+.gas-recurso .gas-voltar:hover{background:#efbdc4;color:#192334}
+@media(max-width:760px){.gas-recurso .gas-etapas{grid-template-columns:1fr}.gas-recurso .gas-painel{padding:22px}}

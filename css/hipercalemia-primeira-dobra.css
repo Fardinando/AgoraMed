@@ -1,0 +1,36 @@
+/* Primeira dobra aprovada: escopo exclusivo da página de vendas de Hipercalemia. */
+.hiper-hero-aprovado>header{background:#20112d;border-bottom:1px solid #80668d40}
+.hiper-hero-aprovado .nav{min-height:82px}
+.hiper-hero-aprovado .nav img{width:220px}
+.hiper-hero-aprovado .nav nav{gap:30px}
+.hiper-hero-aprovado .nav .hero-login{border:1px solid #cbb4e2;border-radius:9px;padding:9px 16px;color:#f5effa}
+.hiper-hero-aprovado .hero-nova{background:radial-gradient(ellipse at 78% 43%,#61377b55,transparent 58%),linear-gradient(115deg,#24132f,#2e173e 65%,#21112f);overflow:hidden;color:#f8f3fb}
+.hiper-hero-aprovado .hero-nova::before{display:none}
+.hero-nova .hero-conteudo{width:min(1280px,calc(100% - 64px));grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:24px;min-height:740px;padding-block:36px 42px;align-items:center}
+.hero-nova .hero-copy{max-width:630px;position:relative;z-index:1}
+.hero-nova .hero-curso{color:#e0cbed;font-size:10px;font-weight:650;letter-spacing:.23em;line-height:1.9;margin:0 0 8px}
+.hero-nova .hero-curso>span{display:block}
+.hero-nova .hero-publico{font-size:15px;color:#e0d5e7;margin:0 0 30px}
+.hero-nova h1{font:400 clamp(44px,4.6vw,70px)/1.13 var(--fonte-titulos);letter-spacing:-.045em;margin:0 0 22px;white-space:nowrap}
+.hero-nova h1 em{font-size:1.18em;color:#dbb6f0;line-height:1.12}
+.hero-nova .hero-proposta{font-size:19px;line-height:1.6;color:#eee4f4;max-width:500px;margin:0 0 26px}
+.hero-nova .hero-cta{margin:0;background:#08424b;border:1px solid #8bd9d7;border-radius:10px;padding:15px 25px;min-height:58px;font-size:17px;box-shadow:0 7px 20px #10091b22;color:#fff}
+.hero-nova .hero-cta:hover{background:#10545d;box-shadow:0 7px 24px #08071045}
+.hero-nova .hero-condicoes{font-size:13px;line-height:1.8;color:#e9dff0;margin:10px 0 0}
+.hero-nova .hero-condicoes>span:last-child{color:#cfbddc}
+.hero-nova .hero-professor{margin:26px 0 0;font-size:13px;line-height:1.7;color:#cbbbd5}
+.hero-nova .hero-professor strong{display:block;font-size:15px;color:#f3eaf9;font-weight:650}
+.hero-nova .hero-professor>span{display:block}
+.hero-nova .hero-visual{position:relative;min-width:0;height:650px;align-self:center}
+.hero-nova .hero-anatomia{position:absolute;top:-12px;left:-12px;right:-35px;height:490px}
+.hero-nova .hero-anatomia img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 26px #a76cbb20)}
+.hero-nova .hero-potassio{position:absolute;top:60px;right:5px;width:83px;height:83px;border:1px solid #dcc6f1b0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#725580d9,#182f3bd9);box-shadow:inset 0 0 12px #d2b7e522,0 5px 20px #10091b33;color:#fff;font:italic 48px/1 Georgia,serif}
+.hero-nova .hero-potassio sup{font-size:26px;align-self:flex-start;margin-top:12px}
+.hero-nova .hero-demo{position:absolute;right:0;bottom:0;width:82%;max-width:450px}
+.hero-nova .hero-demo-player{aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid #c5a3e0;border-radius:13px;background:#082c35;box-shadow:0 14px 38px #10091b55}
+.hero-nova .hero-demo-player iframe{display:block;width:100%;height:100%;border:0}
+.hero-nova .hero-demo>p{text-align:center;color:#e7d8f1;font-size:13px;margin:10px 0 0}
+@media(min-width:1500px){.hero-nova .hero-conteudo{min-height:790px}.hero-nova .hero-visual{height:690px}.hero-nova .hero-anatomia{height:530px}}
+@media(min-width:701px) and (max-width:1050px){.hero-nova .hero-conteudo{width:calc(100% - 48px);gap:20px;min-height:680px;padding-block:35px}.hero-nova h1{font-size:clamp(34px,4.6vw,48px)}.hero-nova .hero-proposta{font-size:16px}.hero-nova .hero-visual{height:570px}.hero-nova .hero-anatomia{height:390px;left:-15px;right:-20px;top:0}.hero-nova .hero-demo{width:98%;bottom:26px}.hero-nova .hero-potassio{width:64px;height:64px;font-size:36px;right:10px}.hero-nova .hero-potassio sup{font-size:22px;margin-top:10px}}
+@media(max-width:700px){.hiper-hero-aprovado .nav{min-height:72px;gap:12px}.hiper-hero-aprovado .nav img{width:170px}.hiper-hero-aprovado .nav nav{gap:0}.hiper-hero-aprovado .nav .hero-login{font-size:12px;padding:7px 10px}.hero-nova .hero-conteudo{display:flex;flex-direction:column;align-items:stretch;width:calc(100% - 40px);padding:30px 0 24px;gap:10px;min-height:0}.hero-nova .hero-copy{max-width:none}.hero-nova .hero-curso{font-size:9px;letter-spacing:.16em;max-width:360px}.hero-nova .hero-publico{font-size:13px;margin-bottom:24px}.hero-nova h1{font-size:clamp(32px,8.7vw,56px);margin-bottom:20px}.hero-nova .hero-proposta{font-size:16px;line-height:1.55;margin-bottom:23px;max-width:440px}.hero-nova .hero-cta{width:100%;font-size:16px;min-height:54px}.hero-nova .hero-condicoes{font-size:11.5px;line-height:1.9}.hero-nova .hero-professor{margin-top:20px;font-size:11px}.hero-nova .hero-professor strong{font-size:13px}.hero-nova .hero-visual{width:100%;height:470px}.hero-nova .hero-anatomia{top:0;height:340px;left:0;right:0}.hero-nova .hero-potassio{top:35px;right:10px;width:62px;height:62px;font-size:36px}.hero-nova .hero-potassio sup{font-size:20px;margin-top:10px}.hero-nova .hero-demo{bottom:0;width:87%;max-width:390px;right:0}.hero-nova .hero-demo>p{font-size:11px}}
+@media(max-width:380px){.hiper-hero-aprovado .nav img{width:145px}.hero-nova .hero-visual{height:425px}.hero-nova .hero-anatomia{height:310px}.hero-nova .hero-condicoes{font-size:10.5px}}

@@ -1,0 +1,8 @@
+/* Impede que a atualização nativa se sobreponha ao gesto do app. */
+html.ag-puxar-habilitado,html.ag-puxar-habilitado body{overscroll-behavior-y:contain}
+.ag-puxar{position:fixed;z-index:10000;left:50%;top:env(safe-area-inset-top,0px);transform:translate(-50%,calc(var(--ag-puxar-y,0px) - 45px));display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:11px 16px;border:1px solid var(--curso-destaque,#65dce6);border-radius:25px;background:#0b2932;color:#edf6f8;box-shadow:0 4px 18px #0004;font:500 13px/1.5 system-ui,sans-serif;text-align:center;pointer-events:none}
+.ag-puxar[hidden]{display:none}
+.ag-puxar-icone{font-size:24px;line-height:1;color:var(--curso-destaque,#65dce6);transform:rotate(var(--ag-puxar-giro,0deg))}
+.ag-puxar-atualizando .ag-puxar-icone{animation:ag-puxar-girar .8s linear infinite}
+@keyframes ag-puxar-girar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ag-puxar-atualizando .ag-puxar-icone{animation:none}}

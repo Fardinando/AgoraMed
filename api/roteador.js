@@ -17,6 +17,7 @@ const rotas = {
   'auth/redefinir-senha': require('../lib/rotas/auth/redefinir-senha'),
   'app': require('../lib/rotas/app'),
   'curso': require('../lib/rotas/curso'),
+  'cad-estrutura': require('../lib/rotas/cad-estrutura'),
   'plantao-virtual': require('../lib/rotas/plantao-virtual'),
   'quiz-aula': require('../lib/rotas/quiz-aula'),
   'agoraquest': require('../lib/rotas/agoraquest'),

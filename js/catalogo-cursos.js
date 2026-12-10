@@ -1,9 +1,10 @@
 /* Apresentação dos cursos: perfil de acesso e disponibilidade são avisos distintos. */
 const CatalogoCursos = (() => {
   function estado(curso, usuario = {}, estatisticas = {}) {
-    const emProducao = Number.isInteger(estatisticas.aulas) ? estatisticas.aulas === 0
+    const cadEmProducao = curso.id === '1a40ab96-940a-540c-bf89-b3b31a1b3a9d' && (typeof curso.emProducao === 'boolean' ? curso.emProducao : !(curso.modulos||[]).some(m=>(m.aulas||[]).some(a=>a.streamUid||a.youtubeId||a.atividade)));
+    const emProducao = cadEmProducao || (Number.isInteger(estatisticas.aulas) ? estatisticas.aulas === 0
       : typeof curso.emProducao === 'boolean' ? curso.emProducao
-      : Array.isArray(curso.modulos) && !curso.modulos.some(m => (m.aulas || []).length);
+      : Array.isArray(curso.modulos) && !curso.modulos.some(m => (m.aulas || []).length));
     const professor = usuario.papel === 'admin';
     return {
       emProducao,
@@ -23,7 +24,7 @@ const CatalogoCursos = (() => {
     const href = destino(curso);
     const emProducao = estado(curso).emProducao;
     const tag = href ? 'a' : 'div';
-    return `<${tag} class="cartao-curso cartao-catalogo" ${href ? `href="${UI.escapar(href)}"` : 'aria-disabled="true"'}>
+    return `<${tag} class="cartao-curso cartao-catalogo${curso.id === '1a40ab96-940a-540c-bf89-b3b31a1b3a9d' ? ' cartao-cad' : ''}${curso.id === 'ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54' ? ' cartao-gasometria' : ''}" ${href ? `href="${UI.escapar(href)}"` : 'aria-disabled="true"'}>
       <div class="capa">
         ${curso.capaImagem ? `<img src="${UI.escapar(curso.capaImagem)}" alt="">` : `<span class="emoji">${UI.escapar(curso.capaEmoji || '🎓')}</span>`}
         <span class="badge">${emProducao ? 'Em produção' : 'Curso pago'}</span>

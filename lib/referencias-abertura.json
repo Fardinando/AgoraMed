@@ -1,0 +1,45 @@
+{
+  "hipercalemia-ref-ukka-2026": {
+    "nome": "FINAL VERSION - UKKA CLINICAL PRACTICE GUIDELINE - MANAGEMENT OF HYPERKALAEMIA IN ADULTS - UPDATED JULY 2026_0.pdf",
+    "arquivo": "referencia-hipercalemia-ukka-2026.pdf",
+    "caminho": "abertura/hipercalemia/referencias-20261120/referencia-hipercalemia-ukka-2026.pdf"
+  },
+  "hipercalemia-ref-causas": {
+    "nome": "Causes and evaluation of hyperkalemia in adults - UpToDate.pdf",
+    "arquivo": "referencia-hipercalemia-causas.pdf",
+    "caminho": "abertura/hipercalemia/referencias-20261120/referencia-hipercalemia-causas.pdf"
+  },
+  "hipercalemia-ref-manifestacoes": {
+    "nome": "Clinical manifestations of hyperkalemia in adults - UpToDate.pdf",
+    "arquivo": "referencia-hipercalemia-manifestacoes.pdf",
+    "caminho": "abertura/hipercalemia/referencias-20261120/referencia-hipercalemia-manifestacoes.pdf"
+  },
+  "hipercalemia-ref-tratamento": {
+    "nome": "Hyperkalemia: Treatment in adults.pdf",
+    "arquivo": "referencia-hipercalemia-tratamento.pdf",
+    "caminho": "abertura/hipercalemia/referencias-20261120/referencia-hipercalemia-tratamento.pdf"
+  },
+  "hipercalemia-ref-prevencao": {
+    "nome": "Treatment and prevention of hyperkalemia in adults - UpToDate.pdf",
+    "arquivo": "referencia-hipercalemia-prevencao.pdf",
+    "caminho": "abertura/hipercalemia/referencias-20261120/referencia-hipercalemia-prevencao.pdf"
+  },
+  "gasometria-ref-oxigenacao": {
+    "nome": "Measures of oxygenation and mechanisms of hypoxemia.pdf",
+    "arquivo": "referencia-gasometria-oxigenacao.pdf",
+    "caminho": "abertura/gasometria/referencias-20261122/referencia-gasometria-oxigenacao.pdf",
+    "cursoId": "ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54"
+  },
+  "gasometria-ref-gasometria-arterial": {
+    "nome": "Arterial blood gases.pdf",
+    "arquivo": "referencia-gasometria-gasometria-arterial.pdf",
+    "caminho": "abertura/gasometria/referencias-20261122/referencia-gasometria-gasometria-arterial.pdf",
+    "cursoId": "ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54"
+  },
+  "gasometria-ref-disturbios-acido-base": {
+    "nome": "Simple and mixed acid-base disorders.pdf",
+    "arquivo": "referencia-gasometria-disturbios-acido-base.pdf",
+    "caminho": "abertura/gasometria/referencias-20261122/referencia-gasometria-disturbios-acido-base.pdf",
+    "cursoId": "ecef00b2-33a9-48a6-b5b3-8ee5d66d1d54"
+  }
+}

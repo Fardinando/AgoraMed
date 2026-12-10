@@ -19,21 +19,509 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
 <link rel="stylesheet" href="css/landing-me.css?v=57">
 <link rel="stylesheet" href="css/hipercalemia-venda.css?v=141">
+<link rel="stylesheet" href="css/hipercalemia-primeira-dobra.css?v=1">
+<link rel="stylesheet" href="css/hipercalemia-segunda-dobra.css?v=1">
+<link rel="stylesheet" href="css/hipercalemia-terceira-dobra.css?v=1">
+<link rel="stylesheet" href="css/hipercalemia-quarta-dobra.css?v=2">
+<link rel="stylesheet" href="css/hipercalemia-quinta-dobra.css?v=1">
 <style>@media (max-width:700px){header nav a[href^="#"]{display:none}}</style>
 <link rel="preload" href="fonts/playfair-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>.hero-nova .hero-proposta strong{display:block;font-weight:600;color:#fff;margin-bottom:8px}.quest-venda .quest-venda-proximo{margin:24px 0 0;padding:22px 24px;border:1px solid #6FD9A0;border-radius:14px;background:#10362A;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.quest-venda .quest-venda-proximo p{margin:0!important;max-width:520px;color:#DDF5E7!important;font-size:16px;line-height:1.6}
+.quest-venda .quest-venda-proximo-cta{display:inline-flex;gap:10px;align-items:center;background:#6FD9A0;color:#06231A;font-weight:700;border-radius:10px;padding:14px 22px;text-decoration:none;white-space:nowrap}
+.quest-venda .quest-venda-proximo-cta:hover{background:#8FE6B6}
+@media(max-width:700px){.quest-venda .quest-venda-proximo{padding:18px}.quest-venda .quest-venda-proximo-cta{width:100%;justify-content:center}}
+.recursos-vistos{list-style:none;padding:0;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.recursos-vistos li{border:1px solid #dccbef;background:#f6f0fc;border-radius:999px;padding:7px 14px;font-size:13px;color:#5d4a73}
+.recursos-vistos li strong{color:#49365e;margin-right:6px}
+.recursos-vistos li::before{content:"✓ ";color:#7d4fc0;font-weight:700}
+.grade-novos{grid-template-columns:repeat(2,1fr)!important}
+.grade-novos .recurso-nome{font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#7d4fc0;font-weight:700;margin:6px 0 2px}
+.grade-novos h3{margin:2px 0 8px}
+.grade-novos .recurso-destaque{background:linear-gradient(135deg,#f3ebfc,#ffffff);border:1.5px solid #9c6bd8}
+.recursos-acao{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.recursos-acao p{margin:0;font-size:13px;color:#5f6b75}
+@media(max-width:700px){.grade-novos{grid-template-columns:1fr!important}.recursos-acao .cta{width:100%}}
+.base-cientifica{font-size:14px;color:#3f5560;margin:14px 0 24px;padding:10px 16px;border-left:3px solid #6fb7b3;background:#eef6f5;border-radius:0 10px 10px 0}
+.curriculo-linha{background:#f7f7fb;padding:72px 0 64px;color:#07343c}
+.cl-grade{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.cl-intro{position:sticky;top:96px}
+.cl-intro .eyebrow{color:#7941ac;letter-spacing:.2em;font-size:13px;font-weight:700;margin:0 0 16px}
+.cl-intro h2{font:400 clamp(32px,3.2vw,44px)/1.18 var(--fonte-titulos);letter-spacing:-.025em;margin:0 0 18px;color:#07343c}
+.cl-intro h2 em{color:#7941ac}
+.cl-intro>p{font-size:17px;line-height:1.65;color:#264d55;margin:0 0 22px}
+.cl-numeros{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cl-numeros li{background:#fff;border:1px solid #e1d6ee;border-radius:12px;padding:12px 10px;font-size:12px;line-height:1.3;color:#5b6a72}
+.cl-numeros strong{display:block;font:400 30px/1.1 var(--fonte-titulos);color:#7941ac;margin-bottom:4px}
+.cl-base{font-size:14px!important;line-height:1.6!important;color:#3f5560!important;background:#eef6f5;border-left:3px solid #6fb7b3;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 14px!important}
+.cl-situacoes{font-size:14px!important;line-height:1.6!important;color:#4d3d60!important;background:#f3ecfb;border-left:3px solid #9c6bd8;border-radius:0 10px 10px 0;padding:10px 14px;margin:0!important}
+.cl-linha{list-style:none;margin:0;padding:0;position:relative}
+.cl-linha::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(#c9b0e6,#8fd0cb)}
+.cl-fase{position:relative;padding-left:58px;margin-bottom:26px}
+.cl-marco{display:flex;gap:14px;align-items:center;margin:0 0 10px -58px}
+.cl-ponto{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#2e173e;color:#f2e6fb;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 0 0 6px #f7f7fb;position:relative;z-index:1}
+.cl-fase-nome{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#7941ac}
+.cl-fase-sub{margin:2px 0 0;font:400 21px/1.25 var(--fonte-titulos);color:#07343c}
+.cl-modulos{display:grid;gap:10px}
+.cl-modulo{background:#fff;border:1px solid #e1dbe9;border-radius:14px;overflow:hidden}
+.cl-modulo[open]{border-color:#c6a8e6;box-shadow:0 8px 22px #3a1f5612}
+.cl-modulo summary{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;cursor:pointer}
+.cl-modulo summary::-webkit-details-marker{display:none}
+.cl-num{flex:0 0 auto;font-weight:700;font-size:13px;color:#7941ac;background:#f1e8fb;border-radius:8px;padding:4px 8px;margin-top:2px}
+.cl-tit{flex:1;font-size:16px;font-weight:600;line-height:1.4;color:#1d3a42}
+.cl-tit small{display:block;font-weight:500;font-size:12.5px;color:#6b7a82;margin-top:3px}
+.cl-tag{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#0d5b55;background:#dff2ef;border-radius:999px;padding:3px 10px}
+.cl-mais{width:22px;height:22px;flex:0 0 22px;position:relative;margin-top:2px}
+.cl-mais::before,.cl-mais::after{content:"";position:absolute;left:5px;right:5px;top:10px;height:2px;background:#7941ac;border-radius:2px;transition:transform .2s}
+.cl-mais::after{transform:rotate(90deg)}
+.cl-modulo[open] .cl-mais::after{transform:rotate(0)}
+.cl-corpo{padding:0 18px 16px 60px;font-size:14.5px;color:#3f5560}
+.cl-corpo p{margin:0 0 8px}
+.cl-corpo ol{margin:0;padding-left:18px;line-height:1.7}
+@media(max-width:900px){.cl-grade{grid-template-columns:1fr;gap:34px}.cl-intro{position:static}}
+@media(max-width:600px){.curriculo-linha{padding:48px 0}.cl-numeros{grid-template-columns:repeat(2,1fr)}.cl-fase{padding-left:50px}.cl-marco{margin-left:-50px}.cl-linha::before{left:17px}.cl-ponto{width:36px;height:36px;flex-basis:36px}.cl-corpo{padding-left:18px}.cl-intro h2{font-size:30px}}
+/* dobra 7 escura: petróleo (padrão) ou roxo (classe tema-roxo) */
+.curriculo-linha.escuro{--cl-bg:radial-gradient(ellipse at 85% 20%,#14606a55,transparent 60%),linear-gradient(120deg,#05252d,#0a3943 60%,#06272f);--cl-anel:#072d35;--cl-card:#0d3f4a;--cl-borda:#2a6672;--cl-acento:#8fd0cb;--cl-acento2:#d9b6ef;--cl-texto:#eaf4f5;--cl-sub:#a8c6cb;--cl-num-bg:#14535e;--cl-tag-bg:#1d5f59;--cl-tag:#c9f1ea;background:var(--cl-bg);color:var(--cl-texto)}
+.curriculo-linha.escuro.tema-roxo{--cl-bg:radial-gradient(ellipse at 85% 20%,#61377b55,transparent 60%),linear-gradient(120deg,#2a1338,#341946 60%,#24112f);--cl-anel:#2c1539;--cl-card:#3a2050;--cl-borda:#6a4a86;--cl-acento:#d9b6ef;--cl-acento2:#8fd0cb;--cl-num-bg:#4c2c66;--cl-tag-bg:#204f55;--cl-tag:#c9f1ea;--cl-sub:#cbb6da}
+.escuro .cl-intro .eyebrow,.escuro .cl-fase-nome{color:var(--cl-acento)}
+.escuro .cl-intro h2,.escuro .cl-fase-sub{color:#fff}
+.escuro .cl-intro h2 em{color:var(--cl-acento2)}
+.escuro .cl-intro>p{color:var(--cl-sub)}
+.escuro .cl-numeros li{background:var(--cl-card);border-color:var(--cl-borda);color:var(--cl-sub)}
+.escuro .cl-numeros strong{color:var(--cl-acento)}
+.escuro .cl-base{background:#ffffff0f!important;border-left-color:#8fd0cb!important;color:#d8eaec!important}
+.escuro .cl-situacoes{background:#d9b6ef1a!important;border-left-color:#c49be8!important;color:#efe3f8!important}
+.escuro .cl-linha::before{background:linear-gradient(#c49be8,#8fd0cb)}
+.escuro .cl-ponto{background:var(--cl-acento);color:#0b1f25;box-shadow:0 0 0 6px var(--cl-anel)}
+.escuro .cl-modulo{background:var(--cl-card);border-color:var(--cl-borda)}
+.escuro .cl-modulo[open]{border-color:var(--cl-acento);box-shadow:0 10px 26px #0000003d}
+.escuro .cl-num{background:var(--cl-num-bg);color:var(--cl-acento)}
+.escuro .cl-tit{color:#f3f8f9}
+.escuro .cl-tit small{color:var(--cl-sub)}
+.escuro .cl-tag{background:var(--cl-tag-bg);color:var(--cl-tag)}
+.escuro .cl-mais::before,.escuro .cl-mais::after{background:var(--cl-acento)}
+.escuro .cl-corpo{color:#d3e3e6}
+.tema-roxo .cl-corpo{color:#e6daef}
+.escuro .cl-corpo p{color:#c9dde0!important}
+.tema-roxo .cl-corpo p{color:#e2d3ee!important}
+.escuro .cl-corpo li{color:#eef5f6}
+#conteudo.escuro .cl-modulo .cl-corpo p{color:#d9c2f3!important;opacity:1!important;font-style:normal}
+.historia{background:linear-gradient(180deg,#faf7fd,#f4eefa);padding:76px 0 70px;color:#1d2f36}
+.hist-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.hist-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#7941ac!important;margin:0 0 16px}
+.historia h2{font:400 clamp(30px,3vw,42px)/1.22 var(--fonte-titulos);letter-spacing:-.02em;color:#07343c;margin:0 0 24px}
+.historia h2 em{color:#7941ac}
+.hist-texto>p{font-size:17.5px;line-height:1.7;color:#30474e;margin:0 0 18px}
+.hist-texto strong{color:#07343c}
+.hist-cena{border:2px dashed #c9a8ea;background:#fff;border-radius:14px;padding:16px 18px;margin:4px 0 20px}
+.hist-cena-rotulo{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#9b59d0;margin:0 0 6px}
+.hist-cena p:last-child{margin:0;font-size:15.5px;line-height:1.6;color:#5a4a6b;font-style:italic}
+.hist-cena span{color:#9b8aab;font-style:normal;font-size:13px}
+.hist-frase{margin:6px 0 0;padding:6px 0 6px 20px;border-left:3px solid #7941ac;font:400 21px/1.45 var(--fonte-titulos);color:#3a2551}
+.hist-assinatura{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #e3d6ef}
+.hist-assinatura strong{display:block;font-size:17px;color:#07343c}
+.hist-assinatura span{font-size:13.5px;color:#5f6e74}
+.hist-assinatura a{font-weight:700;color:#7941ac;text-decoration:none;border:1px solid #cdb2e8;border-radius:9px;padding:10px 14px;background:#fff}
+.hist-foto{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 50px #2c163f2e}
+.hist-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.hist-foto figcaption{position:absolute;left:14px;bottom:14px;background:#0b1c22cc;color:#eaf4f5;font-size:12.5px;padding:7px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.hist-fatos{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hist-fatos li{background:#fff;border:1px solid #e3d6ef;border-radius:12px;padding:12px 14px;font-size:13px;color:#5f6e74;line-height:1.35}
+.hist-fatos strong{display:block;font:400 20px/1.2 var(--fonte-titulos);color:#7941ac;margin-bottom:2px}
+@media(max-width:900px){.hist-grade{grid-template-columns:1fr;gap:30px}.hist-lado{order:-1;max-width:520px}.hist-foto{aspect-ratio:16/11}}
+@media(max-width:600px){.historia{padding:48px 0}.historia h2{font-size:28px}.hist-texto>p{font-size:16.5px}.hist-frase{font-size:19px}}
+/* Botão de compra: amarelo exclusivo (só aparece aqui na página) */
+a.cta,.hero-nova .hero-cta,.quest-venda .quest-venda-proximo-cta{background:#ffcf4a!important;color:#1c1326!important;border:1px solid #f0b92c!important;font-weight:800!important;box-shadow:0 8px 22px #ffcf4a40,0 2px 0 #c9921a!important;text-shadow:none!important}
+a.cta:hover,.hero-nova .hero-cta:hover,.quest-venda .quest-venda-proximo-cta:hover{background:#ffd966!important;box-shadow:0 10px 28px #ffcf4a59,0 2px 0 #c9921a!important}
+a.cta span,a.cta .cta-texto{color:#1c1326!important}
+.recursos-acao a.cta,.oferta-acao a.cta{box-shadow:0 8px 20px #e9b52a33,0 2px 0 #c9921a!important}
+.hist-lacuna{background:#fff;border:1px solid #e3d6ef;border-left:4px solid #7941ac;border-radius:0 14px 14px 0;padding:16px 18px;margin:6px 0 20px}
+.hist-lacuna-rotulo{font-size:11.5px!important;font-weight:800;letter-spacing:.14em;color:#7941ac!important;margin:0 0 6px!important}
+.hist-lacuna p:last-child{margin:0;font-size:16px;line-height:1.65;color:#3b4a51}
+.hist-pedido{font-style:italic;color:#5b2f86}
+.para-quem{background:radial-gradient(ellipse at 15% 0%,#61377b55,transparent 55%),linear-gradient(120deg,#24132f,#2e173e 60%,#21112f);color:#f5effb;padding:76px 0 70px}
+.pq-cabecalho{text-align:center;margin-bottom:38px}
+.pq-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#d9b6ef!important;margin:0 0 16px}
+.para-quem h2{font:400 clamp(32px,3.2vw,44px)/1.2 var(--fonte-titulos);letter-spacing:-.02em;color:#fff;margin:0}
+.para-quem h2 em{color:#d9b6ef}
+.pq-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;max-width:1080px;margin:0 auto}
+.pq-card{border-radius:20px;padding:28px 30px}
+.pq-card h3{font:400 26px/1.25 var(--fonte-titulos);margin:0 0 16px}
+.pq-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pq-card li{position:relative;padding-left:36px;font-size:16.5px;line-height:1.55}
+.pq-card li::before{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.pq-sim{background:#ffffff0d;border:1px solid #8fd0cb80;box-shadow:inset 0 1px 0 #ffffff14}
+.pq-sim h3{color:#bff0ea}
+.pq-sim li{color:#efe7f6}.pq-sim li strong{color:#fff}
+.pq-sim li::before{content:"✓";background:#8fd0cb;color:#0b2a30}
+.pq-nao{background:#00000026;border:1px solid #ffffff1f}
+.pq-nao h3{color:#cdbbd9}
+.pq-nao li{color:#c9b9d6}.pq-nao li strong{color:#e6dbef}
+.pq-nao li::before{content:"✕";background:#ffffff1a;color:#e0cfec}
+.pq-acao{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px;text-align:center}
+.pq-acao p{margin:0;max-width:560px;font-size:14.5px;line-height:1.6;color:#d8c8e4}
+@media(max-width:860px){.pq-grade{grid-template-columns:1fr}}
+@media(max-width:600px){.para-quem{padding:50px 0}.para-quem h2{font-size:30px}.pq-card{padding:22px 20px}.pq-card li{font-size:15.5px}.pq-acao .cta{width:100%}}
+/* cartão do professor (dobra 8) */
+.historia{padding-top:0!important}
+.hist-cartao{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 10%,#7a3fb066,transparent 55%),linear-gradient(110deg,#1b0f26 0%,#2a1340 50%,#3a1858 100%);color:#fff;margin-bottom:64px}
+.hc-foto{position:absolute;left:0;top:0;bottom:0;width:50%;z-index:0}
+.hc-foto img{width:100%;height:100%;object-fit:cover;object-position:45% 8%;display:block;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 45%,transparent 100%)}
+.hc-grade{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:24px;min-height:580px;position:relative;z-index:1}
+.hc-info{padding:56px 0}
+.hc-nome{border-left:5px solid #b46cf0;padding-left:24px;margin-bottom:34px}
+.hc-titulo{margin:0 0 14px!important;font-size:clamp(32px,3.6vw,54px)!important;line-height:1.08!important;color:#fff!important;font-weight:400;letter-spacing:-.01em}
+.hc-titulo strong{font-weight:800;color:#fff}
+.hc-crm{display:inline-block;border:1.5px solid #c58cf2;border-radius:999px;padding:8px 22px;font-size:18px;letter-spacing:.05em;color:#f3e8fb;background:#ffffff0d}
+.hc-fatos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hc-fatos li{display:flex;gap:18px;align-items:center;padding:24px 22px;border-radius:20px;background:linear-gradient(135deg,#ffffff17,#ffffff06);border:1px solid #c58cf277;box-shadow:inset 0 1px 0 #ffffff24,0 12px 34px #00000038;backdrop-filter:blur(8px)}
+.hc-fatos svg{flex:0 0 52px;width:52px;height:52px;fill:none;stroke:#d7a6f7;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.hc-fatos li div{font-size:16.5px;line-height:1.35;color:#e8dcf2}
+.hc-fatos li strong{display:block;font-size:23px;font-weight:800;color:#fff;margin-bottom:4px}
+.hc-onda{position:absolute;right:0;bottom:0;width:100%;height:180px;z-index:0;pointer-events:none}
+.hc-onda path{fill:none;stroke:#b46cf0;stroke-width:2;opacity:.85;filter:drop-shadow(0 0 6px #b46cf0)}
+.hist-grade{grid-template-columns:minmax(0,760px)!important;justify-content:center}
+@media(max-width:900px){.hc-foto{position:relative;width:100%;height:auto;aspect-ratio:1/1;max-height:640px}.hc-foto img{object-position:50% 12%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 16%);mask-image:linear-gradient(0deg,transparent 0,#000 16%)}.hc-grade{grid-template-columns:1fr;min-height:0;gap:0}.hc-vazio{display:none}.hc-info{padding:8px 0 44px;margin-top:0}.hist-cartao{margin-bottom:44px}}
+@media(max-width:600px){.hc-foto{aspect-ratio:1/1.02}.hc-fatos{gap:10px}.hc-fatos li{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}.hc-fatos svg{width:34px;height:34px;flex-basis:34px}.hc-fatos li strong{font-size:17px}.hc-fatos li div{font-size:13.5px}.hc-crm{font-size:14px}.hc-nome{margin-bottom:20px;padding-left:16px}}
+/* oferta nova */
+.oferta-nova{background:linear-gradient(180deg,#fbf9fe,#f2ecf8);padding:80px 0 84px;color:#1d2f36}
+.of-grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:52px;align-items:start}
+.of-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#7941ac!important;margin:0 0 16px}
+.oferta-nova h2{font:400 clamp(32px,3.2vw,46px)/1.18 var(--fonte-titulos);letter-spacing:-.02em;color:#07343c;margin:0 0 32px}
+.oferta-nova h2 em{color:#7941ac}
+.of-grupo{margin-bottom:24px}
+.of-grupo-nome{font-size:12px!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0d5b55!important;margin:0 0 10px!important}
+.of-grupo ul,.of-turma ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.of-grupo li{position:relative;background:#fff;border:1px solid #e4dbee;border-radius:14px;padding:14px 16px 14px 50px}
+.of-grupo li::before{content:"✓";position:absolute;left:16px;top:15px;width:22px;height:22px;border-radius:50%;background:#e6f4f2;color:#0d5b55;display:grid;place-items:center;font-size:12px;font-weight:800}
+.of-grupo li strong{display:block;font-size:16.5px;color:#1d2f36;margin-bottom:2px}
+.of-grupo li span{font-size:14.5px;line-height:1.5;color:#55666c}
+.of-grupo li.of-destaque{border:1.5px solid #9c6bd8;background:linear-gradient(135deg,#f3ebfc,#fff)}
+.of-grupo li.of-destaque::before{background:#7941ac;color:#fff}
+.of-turma{border:1.5px dashed #b48ae6;border-radius:16px;padding:18px 20px;background:#faf6fe}
+.of-turma-rotulo{font-size:12px!important;font-weight:800;letter-spacing:.16em;color:#7941ac!important;margin:0 0 10px!important}
+.of-turma li{font-size:15px;line-height:1.5;color:#3d4c52;padding-left:24px;position:relative}
+.of-turma li::before{content:"★";position:absolute;left:0;color:#9c6bd8}
+.of-turma li strong{color:#1d2f36}
+.of-cartao{position:sticky;top:90px;border-radius:24px;padding:32px 30px 26px;color:#fff;background:radial-gradient(ellipse at 80% 0%,#7a3fb070,transparent 60%),linear-gradient(150deg,#2a1340,#1b0f26);box-shadow:0 24px 60px #2a134055;border:1px solid #6e4a90}
+.of-cartao-rotulo{font-size:12px!important;font-weight:800;letter-spacing:.18em;color:#d9b6ef!important;margin:0 0 6px!important}
+.of-preco{font:400 76px/1 var(--fonte-titulos);margin:6px 0 8px!important;color:#fff!important;letter-spacing:-.02em}
+.of-preco small{font-size:28px;vertical-align:top;margin-right:6px;position:relative;top:12px;color:#e8dcf2}
+.of-parcelas{font-size:14.5px!important;color:#d9cbe5!important;margin:0 0 14px!important}
+.of-ancora{font-size:15.5px!important;color:#efe6f7!important;background:#ffffff12;border-radius:10px;padding:10px 12px;margin:0 0 20px!important}
+.of-ancora strong{color:#fff}
+.of-cta{width:100%;font-size:17px!important;min-height:60px!important}
+.of-seguro{font-size:12.5px!important;line-height:1.55!important;color:#c9b9d6!important;margin:12px 0 20px!important;text-align:center}
+.of-garantia{display:flex;gap:16px;align-items:center;border-top:1px solid #ffffff22;padding-top:18px}
+.of-selo{flex:0 0 80px;width:80px;height:80px;display:block;object-fit:contain;clip-path:polygon(43.29% 0.43%,48.14% 3.43%,52.71% 0.00%,57.14% 3.86%,62.29% 1.43%,65.57% 6.14%,71.14% 4.57%,73.43% 9.57%,79.14% 9.86%,80.14% 15.00%,86.57% 15.86%,86.71% 21.57%,92.43% 23.29%,91.43% 29.57%,96.57% 31.71%,94.86% 37.14%,99.29% 41.00%,96.86% 45.86%,100.00% 50.43%,96.86% 55.14%,99.00% 60.14%,94.29% 63.71%,95.86% 69.29%,90.14% 71.71%,90.57% 77.43%,85.14% 78.86%,85.71% 84.86%,79.86% 85.29%,78.43% 91.00%,72.43% 90.43%,70.14% 95.86%,64.43% 94.43%,61.14% 99.00%,55.86% 96.86%,51.86% 100.00%,47.43% 96.86%,42.29% 99.29%,38.71% 95.29%,33.00% 97.14%,30.00% 92.29%,24.29% 93.14%,22.29% 87.57%,16.71% 87.00%,15.57% 81.43%,10.43% 80.43%,10.57% 74.57%,5.14% 72.14%,6.71% 66.57%,2.00% 63.71%,4.00% 58.00%,0.00% 54.00%,3.29% 49.29%,0.00% 44.71%,4.57% 40.86%,2.57% 35.57%,6.86% 31.86%,5.71% 26.57%,11.00% 24.14%,10.86% 18.57%,16.43% 17.43%,17.57% 11.86%,23.29% 11.71%,25.29% 6.43%,31.00% 7.43%,34.00% 2.57%,39.29% 4.57%)}
+.of-garantia-tit{font-weight:800;font-size:15.5px!important;color:#fff!important;margin:0 0 4px!important}
+.of-garantia p:last-child{font-size:13.5px;line-height:1.55;color:#d9cbe5;margin:0}
+.of-letra{margin:14px 0 0!important;font:italic 400 16px/1.4 var(--fonte-titulos);color:#d9b6ef!important;text-align:center}
+@media(max-width:900px){.of-grade{grid-template-columns:1fr;gap:34px}.of-cartao{position:static}}
+@media(max-width:600px){.oferta-nova{padding:52px 0}.oferta-nova h2{font-size:30px}.of-cartao{padding:26px 20px}.of-preco{font-size:64px}}
+/* FAQ novo (petróleo) */
+.faq-nova{background:radial-gradient(ellipse at 10% 10%,#14606a55,transparent 55%),linear-gradient(120deg,#05252d,#0a3943 60%,#06272f);color:#eaf4f5;padding:80px 0 80px}
+.fq-grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.fq-lado{position:sticky;top:96px}
+.fq-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#8fd0cb!important;margin:0 0 16px}
+.faq-nova h2{font:400 clamp(32px,3.2vw,44px)/1.18 var(--fonte-titulos);letter-spacing:-.02em;color:#fff;margin:0 0 16px}
+.faq-nova h2 em{color:#d9b6ef}
+.fq-lado>p:not(.fq-eyebrow):not(.fq-mini){font-size:16.5px;line-height:1.6;color:#a8c6cb;margin:0 0 24px}
+.fq-cta{min-height:56px}
+.fq-mini{font-size:13px!important;color:#a8c6cb!important;margin:10px 0 0!important}
+.fq-lista{display:grid;gap:10px}
+.fq-item{background:#0d3f4a;border:1px solid #2a6672;border-radius:14px;overflow:hidden}
+.fq-item[open]{border-color:#8fd0cb;box-shadow:0 10px 26px #0000003d}
+.fq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font-size:16.5px;font-weight:650;color:#f3f8f9;line-height:1.4}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-mais{flex:0 0 22px;width:22px;height:22px;position:relative}
+.fq-mais::before,.fq-mais::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:#8fd0cb;border-radius:2px;transition:transform .2s}
+.fq-mais::after{transform:rotate(90deg)}
+.fq-item[open] .fq-mais::after{transform:rotate(0)}
+.fq-resp{padding:0 20px 18px}
+.fq-resp p{margin:0;font-size:15.5px;line-height:1.7;color:#d9c2f3!important}
+.a-confirmar{display:inline-block;border:1.5px dashed #ff4fa3;border-radius:8px;padding:2px 8px;color:#ffc2e0;background:#ff4fa31a;font-style:italic}
+@media(max-width:900px){.fq-grade{grid-template-columns:1fr;gap:28px}.fq-lado{position:static}}
+@media(max-width:600px){.faq-nova{padding:52px 0}.faq-nova h2{font-size:30px}.fq-item summary{font-size:15.5px;padding:16px}.fq-resp{padding:0 16px 16px}.fq-cta{width:100%}}
+/* dobra 9 v2: níveis de público */
+.pq-niveis{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;max-width:1160px;margin:0 auto}
+.pq-principal{grid-row:span 1;border-radius:22px;padding:28px 28px 24px;background:linear-gradient(150deg,#ffffff1c,#ffffff08);border:1.5px solid #8fd0cb;box-shadow:0 16px 40px #0000003d,inset 0 1px 0 #ffffff22}
+.pq-card{border-radius:22px;padding:26px 24px;background:#ffffff0b;border:1px solid #ffffff26}
+.pq-selo{display:inline-block;font-size:11.5px!important;font-weight:800;letter-spacing:.16em;color:#0b2a30!important;background:#8fd0cb;border-radius:999px;padding:5px 12px;margin:0 0 14px!important}
+.pq-selo2{color:#e6d6f3!important;background:#ffffff1a}
+.para-quem h3{font:400 25px/1.22 var(--fonte-titulos);color:#fff;margin:0 0 8px}
+.pq-sub{font-size:15px!important;color:#bff0ea!important;margin:0 0 16px!important}
+.pq-principal ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pq-principal li{position:relative;padding-left:32px;font-size:16px;line-height:1.5;color:#efe7f6}
+.pq-principal li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#8fd0cb;color:#0b2a30;display:grid;place-items:center;font-size:12px;font-weight:800}
+.pq-principal li strong{color:#fff}
+.pq-card p:not(.pq-selo){font-size:15.5px;line-height:1.6;color:#d8c8e4;margin:0}
+.pq-nao{max-width:1160px;margin:18px auto 0;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border:1px dashed #ffffff2e;border-radius:16px;padding:16px 22px;background:#00000024}
+.pq-nao-tit{margin:0!important;font:400 19px/1.3 var(--fonte-titulos);color:#cdbbd9!important;white-space:nowrap}
+.pq-nao ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.pq-nao li{position:relative;padding-left:20px;font-size:14.5px;color:#c9b9d6}
+.pq-nao li::before{content:"✕";position:absolute;left:0;color:#e0cfec;font-weight:800}
+.pq-nao li strong{color:#e6dbef}
+.pq-virada{font:italic 400 21px/1.4 var(--fonte-titulos)!important;color:#fff!important;max-width:640px}
+@media(max-width:980px){.pq-niveis{grid-template-columns:1fr 1fr}.pq-principal{grid-column:1/-1}}
+@media(max-width:620px){.pq-niveis{grid-template-columns:1fr}.pq-principal,.pq-card{padding:22px 20px}.para-quem h3{font-size:22px}.pq-nao{flex-direction:column;gap:10px}.pq-nao ul{flex-direction:column}.pq-virada{font-size:19px!important}}
+/* fechamento */
+.fechamento{background:radial-gradient(ellipse at 50% 0%,#7a3fb066,transparent 60%),linear-gradient(120deg,#24132f,#2e173e 60%,#21112f);color:#f5effb;padding:88px 0 80px;text-align:center}
+.fc-conteudo{max-width:880px}
+.fechamento h2{font:400 clamp(36px,4.2vw,58px)/1.12 var(--fonte-titulos);letter-spacing:-.03em;color:#fff;margin:0 0 36px}
+.fechamento h2 em{color:#d9b6ef;font-size:.92em}
+.fc-caminhos{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin:0 0 26px}
+.fc-caminho{border-radius:18px;padding:20px 22px}
+.fc-caminho p{margin:0;font-size:16px;line-height:1.6}
+.fc-rotulo{font-size:12px!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px!important}
+.fc-hoje{background:#00000026;border:1px solid #ffffff1f}
+.fc-hoje .fc-rotulo{color:#bfaecd!important}.fc-hoje p{color:#c9b9d6}
+.fc-curso{background:linear-gradient(150deg,#ffffff1c,#ffffff08);border:1.5px solid #8fd0cb}
+.fc-curso .fc-rotulo{color:#8fd0cb!important}.fc-curso p{color:#f3ecf9}
+.fc-resumo{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fc-resumo li{font-size:13.5px;font-weight:600;color:#efe6f7;border:1px solid #ffffff2e;background:#ffffff0d;border-radius:999px;padding:7px 14px}
+.fc-resumo li::before{content:"✓ ";color:#8fd0cb;font-weight:800}
+.fc-cta{min-height:62px!important;font-size:18px!important;padding-inline:34px!important}
+.fc-condicoes{font-size:13.5px!important;color:#cdbbd9!important;margin:14px 0 44px!important}
+.fc-ps{text-align:left;max-width:720px;margin:0 auto;border-top:1px solid #ffffff22;padding-top:30px}
+.fc-ps p{font:400 18px/1.65 var(--fonte-titulos);color:#ece2f5;margin:0 0 16px}
+.fc-ps p strong{font-family:var(--fonte-interface);font-size:14px;letter-spacing:.06em;color:#d9b6ef;margin-right:6px}
+.fc-assinatura{display:flex;align-items:center;gap:14px;margin-top:22px}
+.fc-assinatura img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #b46cf0}
+.fc-assinatura strong{display:block;font-size:16px;color:#fff}
+.fc-assinatura span{font-size:13px;color:#cdbbd9}
+@media(max-width:700px){.fechamento{padding:56px 0 60px}.fechamento h2{font-size:34px}.fc-caminhos{grid-template-columns:1fr}.fc-cta{width:100%}.fc-ps p{font-size:17px}}
+</style>
+<style>.of-cartao .of-preco{font-size:clamp(54px,5vw,78px);white-space:nowrap}.recursos-vistos{gap:9px}.recursos-vistos li{font-size:12px}.grade-novos .recurso-nome{text-transform:none!important;font-size:13px!important;letter-spacing:.03em}.oferta-nova .of-cartao .of-preco{line-height:1.2}@media(max-width:420px){.of-cartao .of-preco{font-size:54px}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="css/depoimentos-hipercalemia.css?v=1">
 </head>
-<body class="hiper-venda" data-funil-page="hipercalemia"><a class="pular" href="#curso">Pular para o conteúdo</a>
-<header><div class="container nav"><a href="app.html" aria-label="AgoraMed — início"><img src="img/agoramed-logo-branco.png" width="906" height="184" alt="AgoraMed — pronto para o plantão"></a><nav aria-label="Navegação do curso"><a href="#conteudo">Programa</a><a href="#professor">Professor</a><a href="#duvidas">Dúvidas</a><a class="nav-cta" href="matricula-hipercalemia.html">Comprar por <span data-preco>R$ 197,00</span> ↗</a><a href="index.html?continuar=matricula-hipercalemia">Já sou aluno ↗</a></nav></div></header>
-<main><section class="hero" id="curso"><div class="container hero-conteudo"><div class="hero-copy"><p class="etiqueta">AGORAMED · CURSO ONLINE</p><p class="pergunta-clinica">Potássio 7,2 mEq/L. ECG alterado. E agora?</p><h1>Em 5 minutos<br>você sabe exatamente<br><em>o que prescrever.</em></h1><h2 class="subhero">O curso que organiza sua cabeça no momento em que o laboratório liga avisando K alto.</h2><p class="hero-descricao">Feito por um intensivista que atua como plantonista em UTI cirúrgica e sala vermelha — para o interno, o recém-formado e o residente que não podem travar diante de uma hipercalemia grave. Do primeiro resultado à passagem de caso, sem decorar fluxograma.</p><ul class="chips"><li>34 aulas · 9 módulos</li><li>170 questões + feedback</li><li>AgoraQuiz · 100 questões</li><li>12 meses de acesso</li></ul><a class="cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular por <span data-preco>R$ 197,00</span></span><span aria-hidden="true">→</span></a><p class="ajuda hero-disponibilidade"><span class="hero-estado-oferta">Curso completo · acesso após a aprovação do pagamento.</span><span class="condicao-parcelamento">Compra única · até 12x no cartão pelo Mercado Pago (juros no checkout).</span><span class="hero-conta-nota">Pague pelo Mercado Pago. Depois, crie ou acesse sua conta AgoraMed com o mesmo e-mail e confirme-o para ativar o curso.</span></p></div></div></section>
-<div class="faixa-beneficios"><div class="container"><span><b>01</b> 34 aulas em 9 módulos</span><span><b>02</b> 170 AgoraQuest com feedback</span><span><b>03</b> AgoraQuiz com 100 questões</span><span><b>04</b> Prescrição e caso clínico</span></div></div>
-<section class="faixa" aria-labelledby="pas-titulo"><div class="container problema"><div><p class="eyebrow">PARA QUEM NÃO ESQUECE A PRIMEIRA VEZ</p><h2 id="pas-titulo">O residente olha pra você.<br><em>"E aí, o que você vai prescrever?"</em></h2><p>Você sabe que é hipercalemia. Lembra que tem gluconato, insulina, bicarbonato, salbutamol. Mas <strong>na hora</strong> — paciente taquicárdico, enfermagem esperando a prescrição, família no corredor — a sequência some da cabeça.</p><p>Não é falta de leitura. É falta de um protocolo mental treinado tantas vezes que aparece <em>sozinho</em> quando precisa. É isso que este curso constrói.</p></div><aside><h3>O que você resolve aqui</h3><ul><li>Gluconato ou cloreto de cálcio: quando e por quê</li><li>Insulina sem causar hipoglicemia depois</li><li>Quando chamar a nefrologia — e quando não</li><li>Prescrição pronta: ampola, dose, diluição, velocidade</li><li>Reavaliar sem cair no efeito rebote</li></ul></aside></div></section>
-<section class="faixa"><div class="container problema"><div><p class="eyebrow">QUANDO O RESULTADO CHEGA</p><h2>Mais que um número.<br><em>Uma sequência de decisões.</em></h2><p>Imagine o caso: potássio 7,2 mEq/L; insuficiência renal e alterações no ECG. Como avaliar o risco, organizar as intervenções e planejar a monitorização sem perder tempo?</p></div><aside><h3>As perguntas que orientam seu estudo</h3><ul><li>Quando a estabilização cardíaca é indicada?</li><li>Qual a diferença entre redistribuir e remover potássio?</li><li>Como organizar as intervenções e a prescrição?</li><li>Como monitorar a resposta e rever a conduta?</li></ul></aside></div></section>
-<section class="container secao"><p class="eyebrow">RACIOCÍNIO CONECTADO À PRÁTICA</p><h2>Compreender o tratamento.<br><em>Ir além da memorização.</em></h2><div class="passos"><article><span class="numero">01</span><h3>Avaliar a gravidade</h3><p>Interpretar achados laboratoriais, clínicos e eletrocardiográficos.</p></article><article><span class="numero">02</span><h3>Priorizar intervenções</h3><p>Compreender o objetivo e o momento das medidas de tratamento.</p></article><article><span class="numero">03</span><h3>Organizar o tratamento</h3><p>Diferenciar proteção cardíaca, redistribuição e remoção de potássio.</p></article><article><span class="numero">04</span><h3>Estruturar a prescrição</h3><p>Revisar indicações, doses, precauções e monitorização.</p></article><article><span class="numero">05</span><h3>Reavaliar a resposta</h3><p>Reconhecer recorrências, resposta insuficiente e necessidade de rever a conduta.</p></article></div></section>
-<section class="faixa demonstracao" id="demonstracao"><div class="container demo-conteudo"><p class="eyebrow">EXPERIMENTE UMA QUESTÃO DO CURSO</p><h2>Veja como funciona o <em>AgoraFeedback.</em></h2><p>Responda a uma questão demonstrativa do AgoraQuest e veja a devolutiva imediata, como no modo Estudo.</p><button class="cta demo-abrir" id="demo-abrir" type="button" aria-expanded="false" aria-controls="demo-questao">Ver questão demonstrativa →</button><div class="demo-questao" id="demo-questao" hidden><p class="demo-rotulo">AMOSTRA · AGORAQUEST · AULA 1</p><h3>Durante o plantão, você recebe os resultados de quatro pacientes. Qual deles apresenta a situação de menor urgência para redução imediata do potássio, considerando as informações disponíveis?</h3><div class="demo-alternativas" role="group" aria-label="Escolha uma alternativa"><button type="button" data-demo-choice="A"><strong>A</strong> Potássio de 6,8 mEq/L, assintomático e ECG sem alterações.</button><button type="button" data-demo-choice="B"><strong>B</strong> Potássio de 5,8 mEq/L, bradicardia importante e QRS alargado de início recente.</button><button type="button" data-demo-choice="C"><strong>C</strong> Potássio de 5,3 mEq/L, doença renal crônica estável, ECG sem alterações, diurese preservada e valores semelhantes nos últimos meses.</button><button type="button" data-demo-choice="D"><strong>D</strong> Potássio de 6,0 mEq/L, lesão renal aguda oligúrica e rabdomiólise em evolução.</button></div><div class="demo-feedback" id="demo-feedback" role="status" aria-live="polite" hidden></div><p class="demo-disclaimer">Amostra educacional. Não substitui avaliação clínica, protocolos locais ou supervisão.</p><a class="cta demo-comprar" data-matricula href="matricula-hipercalemia.html">Quero me matricular por <span data-preco>R$ 197,00</span> →</a></div></div></section><section class="container recursos" id="percurso"><p class="eyebrow">UM PERCURSO PARA APRENDER E PRATICAR</p><h2>Da aula à decisão clínica.<br><em>Com prática em cada etapa.</em></h2><p class="recursos-intro">Você estuda o tema, pratica com feedback, revisa o curso e aplica o raciocínio em exercícios de prescrição e casos clínicos.</p><div class="grade-recursos"><article><span class="icone-recurso" aria-hidden="true">01</span><h3>AgoraExplica · 34 aulas</h3><p>Videoaulas organizadas em 9 módulos, do primeiro potássio elevado ao plano de seguimento.</p></article><article><span class="icone-recurso" aria-hidden="true">02</span><h3>AgoraQuest · 170 questões</h3><p>5 questões ou casos clínicos por aula, com AgoraFeedback após cada resposta.</p></article><article><span class="icone-recurso" aria-hidden="true">03</span><h3>AgoraQuiz · 100 questões</h3><p>Revise o curso em modo Estudo, com feedback a cada resposta, ou em modo Simulado, com devolutiva ao final.</p></article><article><span class="icone-recurso" aria-hidden="true">04</span><h3>AgoraFarm e AgoraPrescreva</h3><p>Consulte apresentações, formas farmacêuticas, concentrações, volumes, doses, efeitos e preparo dos medicamentos; pratique a prescrição com feedback por etapa.</p></article><article><span class="icone-recurso" aria-hidden="true">05</span><h3>AgoraPlantão · caso clínico</h3><p>Pratique como reconhecer gravidade, priorizar decisões e conduzir o atendimento em um caso de hipercalemia.</p></article><article><span class="icone-recurso" aria-hidden="true">06</span><h3>AgoraRevisa · caderno de erros</h3><p>Use seu desempenho nas atividades para identificar pontos de atenção e orientar o que revisar.</p></article></div><p class="ajuda">Inclui também e-book de apoio com 113 páginas e vídeo de orientação para usar a plataforma.</p></section>
-<section class="container secao" id="conteudo"><p class="eyebrow">CURSO COMPLETO · 9 MÓDULOS · 34 AULAS</p><h2>Do reconhecimento do risco<br><em>à reavaliação do paciente.</em></h2><p>O curso está completo e disponível. Abra cada módulo para consultar as 34 aulas.</p><p class="temas-chave"><strong>Temas do programa:</strong> pseudohipercalemia, ECG e sinais de alarme, insulina e prevenção de hipoglicemia, hemodiálise, síndrome BRASH e efeito rebote.</p><div class="programa"><details class="modulo"><summary><span class="numero">01</span><span>Potássio elevado: por onde começar?<small>3 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Interprete o resultado e conecte a fisiologia às primeiras decisões.</p><ol><li>Chegou um potássio elevado: quais são as primeiras perguntas?</li><li>A fisiologia do potássio que muda a conduta</li><li>Potássio sérico não é estoque corporal</li></ol></div></details><details class="modulo"><summary><span class="numero">02</span><span>Esse resultado é verdadeiro? Por que o potássio subiu?<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Da qualidade da amostra à investigação das causas e dos medicamentos envolvidos.</p><ol><li>Pseudohipercalemia: quando desconfiar e como confirmar</li><li>Redistribuição e liberação celular de potássio</li><li>Quando o rim não consegue eliminar potássio</li><li>Medicamentos e fontes de potássio que passam despercebidos</li></ol></div></details><details class="modulo"><summary><span class="numero">03</span><span>Reconhecer o risco antes da deterioração<small>3 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Integre manifestações clínicas, ECG e contexto para determinar a urgência.</p><ol><li>Manifestações clínicas e sinais de alarme</li><li>ECG na hipercalemia: o que procurar e quais são suas limitações</li><li>Quem precisa de tratamento imediato?</li></ol></div></details><details class="modulo"><summary><span class="numero">04</span><span>Os primeiros minutos: organizar e proteger<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Organize as medidas iniciais e entenda o papel do cálcio na proteção cardíaca.</p><ol><li>O plano inicial: proteger, redistribuir, remover e monitorar</li><li>Cálcio intravenoso: indicação, objetivo e avaliação da resposta</li><li>Gluconato ou cloreto de cálcio?</li><li>Oficina de prescrição inicial</li></ol></div></details><details class="modulo"><summary><span class="numero">05</span><span>Redistribuir o potássio sem provocar outro problema<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Insulina e glicose, prevenção de hipoglicemia, salbutamol e uso criterioso do bicarbonato.</p><ol><li>Insulina e glicose: do mecanismo à prescrição</li><li>Hipoglicemia após o tratamento: prevenção e reconhecimento</li><li>Salbutamol: quando acrescentar e o que esperar</li><li>Bicarbonato: quando faz sentido e quando não ajuda</li></ol></div></details><details class="modulo"><summary><span class="numero">06</span><span>Remover potássio: além da melhora temporária<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Escolha a estratégia de eliminação e reconheça quando solicitar suporte especializado.</p><ol><li>Diuréticos e avaliação da volemia</li><li>Quelantes de potássio: diferenças que importam</li><li>Resinas tradicionais: eficácia, riscos e lugar na prática</li><li>Hemodiálise: quando acionar a nefrologia e como conduzir a espera</li></ol></div></details><details class="modulo"><summary><span class="numero">07</span><span>Tratei. E agora?<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Acompanhe a resposta, reconheça o efeito rebote e planeje o destino do paciente.</p><ol><li>Como acompanhar a resposta ao tratamento</li><li>Efeito rebote e hipercalemia persistente</li><li>Quando a resposta é insuficiente</li><li>Destino do paciente e passagem de caso</li></ol></div></details><details class="modulo"><summary><span class="numero">08</span><span>Situações que mudam o raciocínio<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Paciente dialítico, síndrome BRASH, alterações metabólicas e ressuscitação.</p><ol><li>Hipercalemia no paciente dialítico</li><li>Síndrome BRASH: quando a bradicardia conta uma história maior</li><li>Cetoacidose, rabdomiólise e liberação contínua de potássio</li><li>Hipercalemia peri-parada e na parada cardiorrespiratória</li></ol></div></details><details class="modulo"><summary><span class="numero">09</span><span>Evitar recorrências e consolidar a conduta<small>4 aulas disponíveis</small></span><span class="mais" aria-hidden="true">+</span></summary><div class="modulo-corpo"><p>Da revisão dos medicamentos ao caso integrado e ao checklist do plantão.</p><ol><li>Prevenção de recorrências na doença renal e na insuficiência cardíaca</li><li>Medicamentos com benefício cardiorrenal: suspender, ajustar ou reintroduzir?</li><li>Caso integrado: do resultado laboratorial ao plano de seguimento</li><li>Erros frequentes e checklist final do plantão</li></ol></div></details></div></section>
-<section class="faixa" aria-labelledby="turma-titulo"><div class="container problema"><div><p class="eyebrow">TURMA 01 · LANÇAMENTO</p><h2 id="turma-titulo">A aula que acontece na UTI<br><em>agora chega até você.</em></h2><p>Há 3 anos, internos e residentes me acompanham presencialmente na UTI cirúrgica e na sala vermelha. Foram eles que pediram: <em>"Dr. Anderson, por que você não grava?"</em></p><p>Este curso é essa resposta. O mesmo raciocínio clínico e a mesma sequência de decisões que eu ensino no leito — estruturados em 34 aulas, 270 questões com feedback e oficinas de prescrição, disponíveis para você acompanhar no seu ritmo.</p></div><aside><h3>Primeira turma. Direto com o professor.</h3><ul><li>Canal de contato por e-mail com o Dr. Anderson durante o acesso</li><li>Atualizações do curso durante os 12 meses</li><li>Preço de lançamento — pode ser reajustado em futuras turmas</li></ul></aside></div></section>
-<section class="faixa" id="professor"><div class="container professor"><div class="professor-marca"><img src="img/dr-anderson-uti.jpg" width="1400" height="680" alt="Dr. Anderson Gleryston em ambiente de UTI com estetoscópio e monitor multiparamétrico ao fundo" style="width:100%;height:auto;border-radius:12px;display:block;margin-bottom:1rem;"><p>Medicina prática para transformar conhecimento em decisões seguras.</p><span>ENSINO CONECTADO AO PLANTÃO</span></div><div><p class="eyebrow">QUEM ESTÁ POR TRÁS DO CURSO</p><h2>Dr. Anderson Gleryston</h2><p class="crm">CRM-PB 14580 · Médico intensivista</p><p><strong>5 anos de formado · 3 anos em UTI.</strong> Médico concursado no estado da Paraíba, atuando na UTI cirúrgica e na sala vermelha de hospital geral — urgência, emergência e medicina intensiva.</p><p>Há anos forma presencialmente internos e residentes que acompanham o plantão na UTI. A AgoraMed nasce para estruturar esse ensino prático e levá-lo até quem está longe fisicamente, mas enfrenta as mesmas decisões no plantão.</p><a href="sobre.html">Conheça minha história ↗</a></div></div></section>
-<section class="faixa" aria-labelledby="garantia-titulo"><div class="container problema"><div><p class="eyebrow">GARANTIA INCONDICIONAL</p><h2 id="garantia-titulo">Teste por 7 dias.<br><em>Se não for pra você, devolvo 100%.</em></h2><p>Entre no curso, assista às aulas que quiser, responda as questões. Se em até 7 dias concluir que o curso não vai mudar sua conduta no próximo plantão, mande um e-mail — devolvo o valor integral, sem formulário e sem perguntas.</p><p>Um bom curso médico não precisa de letra miúda. Esse é o compromisso do Dr. Anderson com você.</p></div><aside><h3>Como funciona</h3><ul><li>7 dias contados da ativação do curso</li><li>Reembolso integral pelo mesmo meio de pagamento</li><li>Sem questionário, sem justificativa</li><li>Previsto no art. 49 do CDC — cumprido sem burocracia</li></ul></aside></div></section>
-<section class="container secao" id="matricula"><div class="oferta"><div><p class="eyebrow">SEU PRÓXIMO PASSO NA MEDICINA</p><h2>Tratamento da Hipercalemia <em>em Adultos.</em></h2><p>Um programa para conectar avaliação, tratamento e reavaliação às situações do plantão.</p><ul class="oferta-lista"><li><strong>34 videoaulas práticas</strong> — do primeiro K elevado ao plano de alta</li><li><strong>270 questões com feedback</strong> — AgoraQuest (170) + AgoraQuiz (100)</li><li><strong>Oficina de prescrição</strong> — ampola, dose, diluição, velocidade, monitorização</li><li><strong>AgoraFarm</strong> — consulta rápida de medicamentos no leito</li><li><strong>AgoraPlantão</strong> — caso clínico guiado do atendimento à passagem</li><li><strong>E-book de apoio · 113 páginas</strong> para revisar offline</li><li><strong>12 meses de acesso</strong> à plataforma completa</li><li><strong>Canal por e-mail com o Dr. Anderson</strong> (Turma 01)</li><li><strong>Garantia incondicional de 7 dias</strong></li></ul><p class="nota-matricula">Acesso ao curso completo após a confirmação do pagamento. Compra única, sem cobrança recorrente.</p></div><div class="oferta-acao"><span data-oferta-etiqueta>INVESTIMENTO</span><p class="preco" data-preco>R$ 197,00</p><p style="font-size:0.95rem;opacity:0.75;margin:-0.5rem 0 0.75rem 0;">Equivale a menos de <strong>R$ 17/mês</strong> durante 12 meses de acesso.</p><p>Compra única. No cartão, até 12x pelo Mercado Pago, com juros informados no checkout.</p><a class="cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular por <span data-preco>R$ 197,00</span></span><span aria-hidden="true">→</span></a><p class="ajuda">Pague primeiro pelo Mercado Pago. Depois, crie ou acesse sua conta gratuita com o mesmo e-mail usado na compra e confirme-o para liberar o curso.</p><p class="ajuda" data-seguranca-pagamento>Pagamento processado no ambiente do Mercado Pago. As condições do parcelamento aparecem antes da confirmação.</p></div></div></section>
-<section class="container faq secao" id="duvidas"><p class="eyebrow">SUAS DÚVIDAS</p><h2>Antes de <em>começar.</em></h2><details><summary>O curso está completo?</summary><p>Sim. O curso está completo e disponível: são 34 aulas em 9 módulos, 170 AgoraQuest com feedback e um AgoraQuiz com 100 questões. O acesso dura 12 meses após a confirmação do pagamento.</p></details><details><summary>Preciso criar uma conta na AgoraMed antes de pagar?</summary><p>Não. Você vai primeiro ao checkout do Mercado Pago. Depois da aprovação, crie uma conta gratuita ou entre na sua conta AgoraMed com o mesmo e-mail informado no pagamento e confirme esse endereço para ativar o curso. Se sua conta usa outro e-mail, fale com a AgoraMed antes de comprar.</p></details><details><summary>Por quanto tempo terei acesso?</summary><p>São 12 meses de acesso, contados da confirmação do pagamento e ativação da matrícula.</p></details><details><summary>O pagamento é recorrente? Como funciona o parcelamento?</summary><p>Não há assinatura nem cobrança recorrente. O valor à vista é R$ 197. No cartão, você pode parcelar em até 12 vezes no checkout do Mercado Pago, com acréscimos definidos e apresentados pela própria plataforma antes da confirmação.</p></details><details><summary>Posso solicitar cancelamento?</summary><p>Nas compras online, aplica-se o direito de arrependimento de 7 dias, nos termos do <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49" target="_blank" rel="noopener">art. 49 do Código de Defesa do Consumidor</a>. Para solicitar, entre em contato pelo e-mail da AgoraMed.</p></details><details><summary>O curso substitui treinamento prático supervisionado?</summary><p>Não. É uma formação educacional complementar; não substitui supervisão, protocolos assistenciais ou julgamento clínico.</p></details></section>
-<section class="container final secao"><h2>No próximo potássio alto,<br><em>você vai saber o que fazer.</em></h2><p>Comece agora: aulas, questões, prescrição, caso clínico e garantia incondicional de 7 dias.</p><a class="cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular por <span data-preco>R$ 197,00</span></span><span aria-hidden="true">→</span></a><p class="ajuda">Pague pelo Mercado Pago. Depois, crie ou acesse sua conta com o mesmo e-mail e confirme-o para liberar o acesso.</p><p class="ajuda" style="max-width:640px;margin:2rem auto 0;text-align:left;font-style:italic;"><strong>P.S.</strong> — Se você já olhou pro monitor com K alto sem ter certeza se era 1 ou 2 ampolas de gluconato, em que velocidade, se repetia em quanto tempo — este curso foi feito pra você. Em uma semana de estudo você resolve essa dúvida para o resto da carreira. E se não resolver, a garantia de 7 dias devolve seu dinheiro integralmente.</p></section></main><div class="matricula-mobile" hidden><div><strong data-preco>R$ 197,00</strong><small>Compra única · acesso por 12 meses</small></div><a class="cta" data-matricula href="matricula-hipercalemia.html">Comprar →</a></div><footer class="container"><span>AGORAMED · Pronto para o plantão</span><a href="mailto:drandersongleryston@gmail.com">Contato</a><small class="nota-metricas">Para avaliar a navegação, registramos contagens agregadas de eventos da página e do checkout. Os eventos não incluem nome, e-mail, telefone ou identificador de sessão.</small></footer><script src="js/funil-agoramed.js?v=1" defer></script><script src="js/demonstracao-quest.js?v=1" defer></script><script src="js/hipercalemia-venda.js?v=139" defer></script></body></html>
+<body class="hiper-venda hiper-hero-aprovado" data-funil-page="hipercalemia"><a class="pular" href="#curso">Pular para o conteúdo</a>
+<header><div class="container nav"><span class="logo-fixo"><img src="img/agoramed-logo-branco.png" width="906" height="184" alt="AgoraMed — pronto para o plantão"></span><nav aria-label="Navegação do curso"><a href="#conteudo">O curso</a><a href="#professor">Professor</a><a class="hero-login" href="index.html?continuar=matricula-hipercalemia">Já sou aluno</a></nav></div></header>
+<main><section class="hero hero-nova" id="curso" aria-labelledby="hero-titulo"><div class="container hero-conteudo">
+<div class="hero-copy"><p class="hero-curso"><span>CURSO ONLINE</span>TRATAMENTO DA HIPERCALEMIA EM ADULTOS</p><p class="hero-publico">Para internos, residentes e médicos que dão plantão</p>
+<h1 id="hero-titulo">O potássio veio alto.<br><em>e agora?</em></h1>
+<p class="hero-proposta"><strong>No próximo potássio alto, saiba o que fazer e como prescrever.</strong>Aulas, casos clínicos e oficinas de prescrição com feedback: dose, diluição e velocidade treinadas antes do plantão.</p>
+<a class="cta hero-cta" data-matricula href="matricula-hipercalemia.html">Quero me matricular <span aria-hidden="true">→</span></a>
+<p class="hero-condicoes"><span data-preco>R$ 197,00</span> · pagamento único · 12 meses de acesso<br><span>Garantia de 7 dias</span></p>
+<p class="hero-professor"><strong>Dr. Anderson Gleryston</strong><span>Médico de UTI e sala vermelha · CRM-PB 14.580</span></p></div>
+<div class="hero-visual"><div class="hero-anatomia"><img src="img/hipercalemia-rins-violeta.webp" width="1100" height="880" alt="Ilustração dos rins em violeta" fetchpriority="high"><span class="hero-potassio" aria-label="Potássio">K<sup>+</sup></span></div>
+<div class="hero-demo" id="oficina-demonstracao"><div class="hero-demo-player"><iframe src="https://customer-dnkqalher7j0veiw.cloudflarestream.com/c0d5cd090d069b293a2cad8d57110a1d/iframe?poster=https%3A%2F%2Fwww.andersongleryston.med.br%2Fimg%2Fagoraprescreva-demo-thumbnail.webp&amp;preload=none&amp;primaryColor=%23c6a8f2" title="Demonstração da oficina AgoraPrescreva — 34 segundos" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p>Veja a oficina de prescrição em 34 segundos</p></div>
+</div></div></section>
+
+<section class="jornada-clinica" aria-labelledby="jornada-titulo">
+<div class="container jornada-conteudo">
+<p class="jornada-eyebrow">DO RESULTADO À CONDUTA</p>
+<h2 id="jornada-titulo">O resultado é só o começo.<br><em>o desafio é decidir o que vem depois.</em></h2>
+<p class="jornada-intro">Esse resultado é verdadeiro? O paciente precisa de tratamento imediato? Qual é a prioridade e como conferir a resposta? No plantão, essas perguntas precisam estar conectadas.</p>
+<ol class="jornada-etapas">
+<li><div class="jornada-arte jornada-arte-risco" aria-hidden="true"></div><div class="jornada-etapa-texto"><span class="jornada-numero" aria-hidden="true">01</span><h3>Reconheça o risco</h3><p>Esse resultado é verdadeiro?<br>Há sinais de gravidade?</p></div></li>
+<li><div class="jornada-arte jornada-arte-conduta" aria-hidden="true"></div><div class="jornada-etapa-texto"><span class="jornada-numero" aria-hidden="true">02</span><h3>Organize a conduta</h3><p>O que precisa acontecer primeiro neste paciente?<br>Que dose, em que diluição, em quanto tempo?</p></div></li>
+<li><div class="jornada-arte jornada-arte-resposta" aria-hidden="true"></div><div class="jornada-etapa-texto"><span class="jornada-numero" aria-hidden="true">03</span><h3>Reavalie a resposta</h3><p>O potássio caiu? Existe risco de rebote?<br>Quando repetir a glicemia?</p></div></li>
+</ol>
+<p class="jornada-fecho">No curso, você percorre esse caminho em aulas<br>e pratica suas decisões com feedback, antes de encontrar esse desafio no plantão.</p>
+</div>
+</section>
+<section class="metodo-aulas" aria-labelledby="metodo-titulo">
+<div class="container metodo-conteudo">
+<div class="metodo-cabecalho"><p class="metodo-eyebrow">O MÉTODO POR TRÁS DAS AULAS</p>
+<h2 id="metodo-titulo">Cada aula começa com uma pergunta de plantão.<br><em>e termina no que fazer com ela.</em></h2>
+<p class="metodo-intro">As 34 aulas seguem nove passos didáticos, resumidos aqui em quatro momentos: você parte de uma situação clínica, entende o porquê e acompanha o raciocínio até o próximo passo.</p></div>
+<div class="metodo-grade">
+<figure class="metodo-previa"><div class="metodo-aula-ilustracao"><p class="metodo-aula-rotulo">AGORAEXPLICA · AULA 01</p><h3>Chegou um potássio elevado: quais são as primeiras perguntas?</h3>
+<div class="metodo-cena"><div class="metodo-exame"><span>Exame laboratorial</span><div class="metodo-exame-resultado"><strong>Potássio (K<sup>+</sup>)</strong><b>6,1 mEq/L</b></div><p>Valor de referência<br><strong>3,5 – 5,5 mEq/L</strong></p><i aria-hidden="true"></i><i aria-hidden="true"></i></div><img src="img/hipercalemia-rins-violeta.webp" width="1100" height="880" loading="lazy" alt="Ilustração dos rins em violeta"></div></div><figcaption>Exemplo ilustrativo de uma situação clínica trabalhada no curso.</figcaption></figure>
+<ol class="metodo-etapas" aria-label="Quatro momentos que resumem os nove passos didáticos">
+<li><span aria-hidden="true">01</span><div><h3>Situação clínica</h3><p>A aula parte de um paciente e de uma dúvida que você vai encontrar no plantão.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Construção do raciocínio</h3><p>Só os conceitos que mudam a conduta, em uma sequência conectada.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Retomada guiada</h3><p>Você volta ao paciente do início e vê o raciocínio aplicado, passo a passo.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h3>Próximo passo</h3><p>A aula termina em uma decisão concreta e leva direto às questões com feedback.</p></div></li>
+</ol></div>
+<p class="metodo-fecho">Entenda o raciocínio na aula.<br><em>depois, pratique suas decisões.</em></p>
+</div></section>
+<section class="quest-venda" id="demonstracao" aria-labelledby="quest-venda-titulo">
+<div class="container quest-venda-conteudo">
+<div class="quest-venda-cabecalho"><p class="quest-venda-eyebrow">EXPERIMENTE O AGORAQUEST</p><h2 id="quest-venda-titulo">Você acompanhou o raciocínio.<br><em>agora, escolha sua conduta.</em></h2><p>Teste seu raciocínio agora. Ao final de cada aula, são cinco questões como esta, com o motivo de cada alternativa explicado.</p><ul class="quest-venda-resumo" aria-label="Sobre o AgoraQuest"><li>5 questões por aula</li><li>170 no curso</li><li>Feedback explicado</li></ul></div>
+<div class="quest-venda-card" id="demo-questao"><p class="quest-venda-rotulo">QUESTÃO DEMONSTRATIVA · AVALIAÇÃO INICIAL</p><h3>O ECG está normal. Podemos esperar?</h3>
+<p>Um homem de 68 anos, com doença renal crônica, procura a emergência por fraqueza e redução importante da diurese nas últimas 24 horas.</p><p>Está consciente, com pressão arterial de 128/76 mmHg e frequência cardíaca de 84 bpm. O laboratório informa potássio de <strong>6,9 mEq/L</strong>, em amostra sem hemólise. Uma segunda amostra, obtida por nova coleta, confirma o resultado. A creatinina aumentou em relação ao valor habitual.</p><p>O ECG de 12 derivações apresenta ritmo sinusal, sem alterações sugestivas de hipercalemia.</p>
+<form id="demo-form"><fieldset><legend>Qual é a conduta mais adequada neste momento?</legend><div class="quest-venda-alternativas">
+<label><input type="radio" name="demo-resposta" value="A" required><span class="quest-venda-letra" aria-hidden="true">A</span><span><span class="sr-only">Alternativa A. </span>Manter observação e repetir o potássio em algumas horas, pois a estabilidade clínica e o ECG normal permitem adiar o tratamento.<span class="quest-venda-estado"></span></span></label>
+<label><input type="radio" name="demo-resposta" value="B" required><span class="quest-venda-letra" aria-hidden="true">B</span><span><span class="sr-only">Alternativa B. </span>Instituir monitorização cardíaca contínua e iniciar tratamento urgente da hipercalemia, enquanto investiga a causa e avalia a estratégia de remoção do potássio.<span class="quest-venda-estado"></span></span></label>
+<label><input type="radio" name="demo-resposta" value="C" required><span class="quest-venda-letra" aria-hidden="true">C</span><span><span class="sr-only">Alternativa C. </span>Administrar cálcio intravenoso como medida isolada e repetir o potássio para verificar se houve redução.<span class="quest-venda-estado"></span></span></label>
+<label><input type="radio" name="demo-resposta" value="D" required><span class="quest-venda-letra" aria-hidden="true">D</span><span><span class="sr-only">Alternativa D. </span>Acionar a nefrologia e aguardar a avaliação para decidir sobre qualquer tratamento, considerando a possibilidade de hemodiálise.<span class="quest-venda-estado"></span></span></label>
+</div></fieldset><div class="quest-venda-confirmacao"><button type="submit" id="demo-confirmar" disabled>Confirmar resposta <span aria-hidden="true">→</span></button><p id="demo-instrucao">Escolha uma alternativa para receber o feedback.</p></div></form>
+<div class="quest-venda-feedback" id="demo-feedback" hidden><div class="quest-venda-resultado" id="demo-resultado" role="status" tabindex="-1"></div><h4>Por que essa é a melhor conduta?</h4><p>O paciente tem hipercalemia grave confirmada, associada a piora da função renal e redução da diurese. Esse conjunto exige intervenção urgente.</p><p>O ECG ajuda a identificar repercussões cardíacas, mas a ausência de alterações no ECG <strong>não exclui risco de deterioração</strong>. Portanto, o traçado normal não deve atrasar o tratamento.</p><p>As medidas precisam acontecer em paralelo: monitorização, tratamento para reduzir o potássio, investigação da causa e avaliação da capacidade de eliminá-lo. A oligúria torna especialmente importante planejar a remoção e solicitar avaliação especializada.</p>
+<aside class="quest-venda-perola" aria-labelledby="demo-perola-titulo"><p class="quest-venda-rotulo" id="demo-perola-titulo">PÉROLA DO PLANTÃO</p><p><strong>ECG normal não é sinal verde para esperar diante de hipercalemia grave confirmada.</strong></p><p>Pense em três objetivos diferentes: proteger o coração quando indicado, reduzir temporariamente o potássio circulante e promover sua remoção. Depois, confira a resposta — porque melhora inicial não significa problema resolvido.</p></aside>
+<details class="quest-venda-analise"><summary>Entenda cada alternativa</summary><div>
+<article><h4>A · Incorreta: transforma o ECG normal em uma falsa garantia.</h4><p>A estabilidade atual descreve como o paciente está naquele momento; não assegura que permanecerá assim. A hipercalemia grave pode evoluir com complicações mesmo sem alterações eletrocardiográficas prévias. Além disso, o resultado foi confirmado, tornando inadequado justificar a espera apenas pela possibilidade de erro laboratorial.</p></article>
+<article><h4>B · Correta: reconhece a urgência e organiza ações simultâneas.</h4><p>A prioridade é monitorizar e tratar sem aguardar o aparecimento de alterações no ECG. A investigação não precisa terminar para que a intervenção comece. Também é necessário acompanhar a resposta: uma redução inicial não garante resolução, sobretudo quando a eliminação renal está comprometida.</p></article>
+<article><h4>C · Incorreta: confunde proteção cardíaca com redução do potássio.</h4><p>O cálcio intravenoso, quando indicado, atua na estabilização cardíaca. <strong>Ele não reduz a concentração de potássio.</strong> Por isso, não constitui tratamento isolado da hipercalemia e a repetição do potássio não é a forma de avaliar seu efeito cardíaco.</p><p>Neste caso, o ECG normal também não sustenta a indicação automática de cálcio pelo algoritmo da UKKA. A necessidade de tratamento urgente permanece, independentemente dessa decisão.</p></article>
+<article><h4>D · Incorreta: reconhece a necessidade de ajuda, mas atrasa as medidas iniciais.</h4><p>A avaliação da nefrologia é pertinente diante da hipercalemia grave, da piora renal e da oligúria. Entretanto, solicitar ajuda e iniciar o tratamento são ações complementares.</p><p>A necessidade de hemodiálise deve ser avaliada conforme o contexto e a resposta às medidas iniciais. Enquanto essa decisão é organizada, o paciente precisa de monitorização e tratamento.</p></article>
+</div></details>
+<div class="quest-venda-proximo"><p><strong>270 questões com feedback para compreender suas decisões.</strong> São 170 AgoraQuest ao longo das aulas e 100 questões no AgoraQuiz para praticar e revisar.</p><a class="quest-venda-proximo-cta" data-matricula href="matricula-hipercalemia.html">Quero praticar com as 270 <span aria-hidden="true">→</span></a></div>
+<p class="quest-venda-fonte">Base científica: <a href="https://guidelines.ukkidney.org/hyperkalaemia/6-summary-of-clinical-practice-guideline-for-hyperkalaemia/6-2-section-ii-hospital/" target="_blank" rel="noopener">UK Kidney Association · manejo hospitalar da hipercalemia ↗</a></p>
+</div><p class="quest-venda-nota">Demonstração educacional. Não substitui avaliação clínica, protocolos locais ou supervisão.</p><noscript><p>Ative o JavaScript para responder à questão e consultar o feedback.</p></noscript></div>
+<p class="quest-venda-fecho">Aqui, errar não custa nada.<br><em>é para isso que você treina antes do plantão.</em></p>
+</div></section><section class="atenda-venda" id="agoraatenda-demonstracao" aria-labelledby="atenda-venda-titulo">
+<div class="container atenda-venda-conteudo"><div class="atenda-venda-cabecalho"><p class="atenda-venda-eyebrow">AGORAATENDA · SIMULAÇÃO CLÍNICA</p><h2 id="atenda-venda-titulo">As decisões agora fazem parte de um atendimento.<br><em>como você conduziria este paciente?</em></h2><p>Um paciente simulado com hipercalemia, do resultado do exame à passagem do caso. Você decide, prescreve e reavalia como faria no plantão, só que sem risco para ninguém.</p></div>
+<div class="atenda-venda-grade"><figure class="atenda-venda-video"><div class="atenda-venda-player"><iframe src="https://customer-dnkqalher7j0veiw.cloudflarestream.com/3d31973cadf9f831d1a8580272385374/iframe?poster=https%3A%2F%2Fwww.andersongleryston.med.br%2Fimg%2Fagoraatenda-demo-20261121.jpg&amp;preload=none&amp;primaryColor=%23c6a8f2" title="Demonstração do AgoraAtenda — 36 segundos, com narração e legendas" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>Demonstração real da plataforma · 36 segundos · Com narração e legendas</figcaption></figure>
+<ol class="atenda-venda-etapas"><li><span aria-hidden="true">01</span><div><h3>Reconheça a gravidade</h3><p>Leia os exames e o contexto, e decida o quanto é urgente.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Organize as decisões</h3><p>Escolha o que vem primeiro e prescreva, como no plantão.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Confira a resposta</h3><p>Veja como o paciente evolui e decida o próximo passo.</p></div></li></ol></div>
+</div></section>
+<section class="container recursos" id="percurso"><p class="eyebrow">TUDO O QUE ACOMPANHA SEU APRENDIZADO</p><h2>Você já viu a prática.<br><em>conheça o que completa o curso.</em></h2>
+<ul class="recursos-vistos" aria-label="Recursos apresentados nesta página"><li><strong>34 aulas</strong> AgoraExplica</li><li><strong>170 questões</strong> AgoraQuest</li><li><strong>Oficina de prescrição</strong> AgoraPrescreva</li><li><strong>Atendimento simulado</strong> AgoraAtenda</li></ul>
+<p class="recursos-intro">Materiais de apoio, consulta aos medicamentos e revisão orientada pelo seu desempenho completam o percurso.</p>
+<div class="grade-recursos grade-novos">
+<article class="recurso-destaque"><span class="icone-recurso" aria-hidden="true">01</span><p class="recurso-nome">AgoraBook · material de apoio</p><h3>O curso também acompanha seu estudo.</h3><p>Material completo de apoio com 113 páginas, para acompanhar as aulas e revisar offline.</p></article>
+<article><span class="icone-recurso" aria-hidden="true">02</span><p class="recurso-nome">AgoraFarm</p><h3>Entenda o medicamento antes de prescrever.</h3><p>Apresentações, concentrações, volumes, doses, preparo e cuidados com os medicamentos do tratamento.</p></article>
+<article><span class="icone-recurso" aria-hidden="true">03</span><p class="recurso-nome">AgoraRevise · caderno de erros</p><h3>Saiba onde concentrar sua revisão.</h3><p>Os erros das atividades ajudam a identificar os pontos de atenção e orientar o que estudar novamente.</p></article>
+<article><span class="icone-recurso" aria-hidden="true">04</span><p class="recurso-nome">AgoraQuiz · 100 questões</p><h3>Pratique e acompanhe seu desempenho.</h3><p>Estudo com feedback imediato ou Simulado com feedback ao final da resolução.</p></article>
+</div><div class="recursos-acao"><a class="cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero acesso ao curso completo</span><span aria-hidden="true">→</span></a><p><span data-preco>R$ 197,00</span> · pagamento único · garantia de 7 dias</p></div></section>
+<section class="curriculo-linha escuro" id="conteudo"><div class="container cl-grade">
+<div class="cl-intro"><p class="eyebrow">O CURSO, NA ORDEM DO PLANTÃO</p><h2>Do laudo à passagem do caso.<br><em>34 aulas na ordem em que as decisões acontecem.</em></h2>
+<p>Cada módulo é uma parada do atendimento. Você aprende o que fazer no momento em que vai precisar fazer.</p>
+<ul class="cl-numeros"><li><strong>9</strong>módulos</li><li><strong>34</strong>aulas</li><li><strong>270</strong>questões com feedback</li><li><strong>10</strong>casos de prescrição</li></ul>
+<p class="cl-base"><strong>Base científica:</strong> diretriz hospitalar de hipercalemia da UK Kidney Association (atualização de julho de 2026) e revisões científicas do UpToDate, reunidas numa biblioteca dentro do curso.</p>
+<p class="cl-situacoes"><strong>Inclui o que mais confunde no plantão:</strong> pseudohipercalemia, ECG normal com K⁺ alto, hipoglicemia após insulina, síndrome BRASH, efeito rebote e a espera pela hemodiálise.</p></div>
+<ol class="cl-linha"><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">1</span><div><p class="cl-fase-nome">Chegou o resultado</p><p class="cl-fase-sub">O primeiro K⁺ alto na tela</p></div></div><div class="cl-modulos"><details class="cl-modulo" open><summary><span class="cl-num">01</span><span class="cl-tit">Potássio elevado: por onde começar?<small>3 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Interprete o resultado e conecte a fisiologia às primeiras decisões.</p><ol><li>Chegou um potássio elevado: quais são as primeiras perguntas?</li><li>A fisiologia do potássio que muda a conduta</li><li>Potássio sérico não é estoque corporal</li></ol></div></details><details class="cl-modulo"><summary><span class="cl-num">02</span><span class="cl-tit">Esse resultado é verdadeiro? Por que o potássio subiu?<small>4 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Da qualidade da amostra à investigação das causas e dos medicamentos envolvidos.</p><ol><li>Pseudohipercalemia: quando desconfiar e como confirmar</li><li>Redistribuição e liberação celular de potássio</li><li>Quando o rim não consegue eliminar potássio</li><li>Medicamentos e fontes de potássio que passam despercebidos</li></ol></div></details></div></li><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">2</span><div><p class="cl-fase-nome">Primeiros minutos</p><p class="cl-fase-sub">Gravidade e proteção cardíaca</p></div></div><div class="cl-modulos"><details class="cl-modulo"><summary><span class="cl-num">03</span><span class="cl-tit">Reconhecer o risco antes da deterioração<small>3 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Integre manifestações clínicas, ECG e contexto para determinar a urgência.</p><ol><li>Manifestações clínicas e sinais de alarme</li><li>ECG na hipercalemia: o que procurar e quais são suas limitações</li><li>Quem precisa de tratamento imediato?</li></ol></div></details><details class="cl-modulo"><summary><span class="cl-num">04</span><span class="cl-tit">Os primeiros minutos: organizar e proteger<small>4 aulas</small><span class="cl-tag">Oficina de prescrição</span></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Organize as medidas iniciais e entenda o papel do cálcio na proteção cardíaca.</p><ol><li>O plano inicial: proteger, redistribuir, remover e monitorar</li><li>Cálcio intravenoso: indicação, objetivo e avaliação da resposta</li><li>Gluconato ou cloreto de cálcio?</li><li>Oficina de prescrição inicial</li></ol></div></details></div></li><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">3</span><div><p class="cl-fase-nome">Tratamento</p><p class="cl-fase-sub">Baixar e tirar o potássio</p></div></div><div class="cl-modulos"><details class="cl-modulo"><summary><span class="cl-num">05</span><span class="cl-tit">Redistribuir o potássio sem provocar outro problema<small>4 aulas</small><span class="cl-tag">Prescrição</span></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Insulina e glicose, prevenção de hipoglicemia, salbutamol e uso criterioso do bicarbonato.</p><ol><li>Insulina e glicose: do mecanismo à prescrição</li><li>Hipoglicemia após o tratamento: prevenção e reconhecimento</li><li>Salbutamol: quando acrescentar e o que esperar</li><li>Bicarbonato: quando faz sentido e quando não ajuda</li></ol></div></details><details class="cl-modulo"><summary><span class="cl-num">06</span><span class="cl-tit">Remover potássio: além da melhora temporária<small>4 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Escolha a estratégia de eliminação e reconheça quando solicitar suporte especializado.</p><ol><li>Diuréticos e avaliação da volemia</li><li>Quelantes de potássio: diferenças que importam</li><li>Resinas tradicionais: eficácia, riscos e lugar na prática</li><li>Hemodiálise: quando acionar a nefrologia e como conduzir a espera</li></ol></div></details></div></li><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">4</span><div><p class="cl-fase-nome">Reavaliação</p><p class="cl-fase-sub">Conferir a resposta e decidir o destino</p></div></div><div class="cl-modulos"><details class="cl-modulo"><summary><span class="cl-num">07</span><span class="cl-tit">Tratei. E agora?<small>4 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Acompanhe a resposta, reconheça o efeito rebote e planeje o destino do paciente.</p><ol><li>Como acompanhar a resposta ao tratamento</li><li>Efeito rebote e hipercalemia persistente</li><li>Quando a resposta é insuficiente</li><li>Destino do paciente e passagem de caso</li></ol></div></details></div></li><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">5</span><div><p class="cl-fase-nome">Fora do padrão</p><p class="cl-fase-sub">Quando o caso muda o raciocínio</p></div></div><div class="cl-modulos"><details class="cl-modulo"><summary><span class="cl-num">08</span><span class="cl-tit">Situações que mudam o raciocínio<small>4 aulas</small></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Paciente dialítico, síndrome BRASH, alterações metabólicas e ressuscitação.</p><ol><li>Hipercalemia no paciente dialítico</li><li>Síndrome BRASH: quando a bradicardia conta uma história maior</li><li>Cetoacidose, rabdomiólise e liberação contínua de potássio</li><li>Hipercalemia peri-parada e na parada cardiorrespiratória</li></ol></div></details></div></li><li class="cl-fase"><div class="cl-marco"><span class="cl-ponto" aria-hidden="true">6</span><div><p class="cl-fase-nome">Depois do plantão</p><p class="cl-fase-sub">Evitar a próxima vez</p></div></div><div class="cl-modulos"><details class="cl-modulo"><summary><span class="cl-num">09</span><span class="cl-tit">Evitar recorrências e consolidar a conduta<small>4 aulas</small><span class="cl-tag">Checklist do plantão</span></span><span class="cl-mais" aria-hidden="true"></span></summary><div class="cl-corpo"><p>Da revisão dos medicamentos ao caso integrado e ao checklist do plantão.</p><ol><li>Prevenção de recorrências na doença renal e na insuficiência cardíaca</li><li>Medicamentos com benefício cardiorrenal: suspender, ajustar ou reintroduzir?</li><li>Caso integrado: do resultado laboratorial ao plano de seguimento</li><li>Erros frequentes e checklist final do plantão</li></ol></div></details></div></li></ol></div></section>
+<section class="historia" id="professor" aria-labelledby="historia-titulo">
+<div class="hist-cartao"><div class="hc-foto"><img src="img/dr-anderson-retrato.jpg" width="960" height="1050" loading="lazy" alt="Retrato do Dr. Anderson Gleryston, sorrindo, de blusa preta"></div><div class="container hc-grade">
+<div class="hc-vazio" aria-hidden="true"></div>
+<div class="hc-info"><div class="hc-nome"><p class="hc-titulo">Dr. <strong>Anderson Gleryston</strong></p><span class="hc-crm">CRM-PB 14.580</span></div>
+<ul class="hc-fatos">
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 18v10"/></svg><div><strong>Didática de professor</strong>Anos no ensino de matemática, hoje aplicados ao ensino médico.</div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6v12a8 8 0 0 0 16 0V6"/><path d="M20 26v6a9 9 0 0 0 18 0v-4"/><circle cx="38" cy="24" r="4"/></svg><div><strong>Médico concursado</strong>PB Saúde · atuação no Hospital Edson Ramalho.</div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V16h10V8h12v8h10v26z"/><path d="M24 11v8M20 15h8"/><path d="M14 22h3M14 29h3M14 36h3M31 22h3M31 29h3M31 36h3M22 42v-8h4v8"/></svg><div><strong>5 anos de experiência</strong>Urgência, emergência e medicina intensiva</div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="11" cy="19" r="4.5"/><circle cx="37" cy="19" r="4.5"/><path d="M13 38c0-6 5-11 11-11s11 5 11 11z"/><path d="M4 36c0-5 3.5-8.5 8-8.5M44 36c0-5-3.5-8.5-8-8.5"/></svg><div><strong>Formação de internos</strong>Orientação à beira do leito, conectando raciocínio clínico e decisões no plantão.</div></li>
+</ul></div></div>
+<svg class="hc-onda" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 196 C 520 188, 1000 170, 1440 95"/></svg>
+</div>
+<div class="container hist-grade">
+<div class="hist-texto">
+<p class="hist-eyebrow">POR QUE ESTE CURSO EXISTE</p>
+<h2 id="historia-titulo">Meus alunos de matemática viraram médicos.<br><em>e me reencontraram no plantão.</em></h2>
+<p>Antes da medicina, passei pela engenharia elétrica, estudei matemática e fui professor de cursinho por muitos anos. Vários alunos daquela época escolheram a medicina. Anos depois, já no internato, me encontraram de novo no hospital: agora eu era o médico do plantão.</p>
+<p>Eles já conheciam a minha forma de explicar e viram que ela também funcionava na medicina. O protocolo cheio de regras virava uma sequência simples de decisões, que dava para aplicar no paciente da frente.</p>
+<div class="hist-lacuna"><p class="hist-lacuna-rotulo">A LACUNA QUE ELES ME MOSTRARAM</p><p>A medicina tem médicos excelentes, que sabem a conduta e aplicam muito bem. Mas <strong>saber fazer não é o mesmo que saber ensinar.</strong> E é nesse espaço que o interno e o recém-formado ficam sozinhos na hora de decidir.</p></div>
+<p>Foram eles que pediram: <em class="hist-pedido">“Dr. Anderson, por que você não grava?”</em> Este curso é a resposta: <strong>a mesma didática de professor, agora aplicada à hipercalemia</strong>, com aulas, questões e oficinas de prescrição para você fazer no seu ritmo.</p>
+<blockquote class="hist-frase">Meu trabalho é pegar o protocolo cheio de regras e transformar em passos simples, que você consegue aplicar no próximo plantão.</blockquote>
+</div>
+</div></section>
+<div id="depoimentos-editorial" lang="pt-BR">
+
+
+<header class="ee-header"><p class="ee-eyebrow">EXPERIÊNCIAS REAIS</p><h2>O conhecimento não termina<br><em>na sala de aula.</em></h2><p class="ee-intro">Conheça relatos de quem vivenciou, na prática,<br>os ensinamentos do Dr. Anderson.</p></header>
+<article class="ee-card">
+<div class="ee-portrait"><img src="img/depoimento-erica-sampaio.jpg" alt="Dra. Érica Sampaio"><div class="ee-identidade"><div><strong>Dra. Érica Sampaio</strong><span>CRM-PB 20.282</span><small>Médica</small></div></div></div>
+<div class="ee-content"><p class="ee-context">APRENDIZAGEM NO INTERNATO · UTI E SALA VERMELHA</p><blockquote class="ee-quote">Carrego esses aprendizados <em>em cada plantão…</em></blockquote>
+<p class="ee-support">“Com ele, aprendi a conduzir o paciente grave de forma sistematizada e segura, sempre com base no raciocínio clínico […]”</p>
+<p class="ee-highlight">“Foi ali que tive a real dimensão do quanto aqueles plantões me prepararam para a prática.”</p>
+<button class="ee-toggle" type="button" aria-expanded="false" aria-controls="ee-relato-integral"><span class="ee-toggle-label">Ler depoimento completo</span><span class="ee-arrow" aria-hidden="true">⌄</span></button>
+</div></article>
+<section id="ee-relato-integral" class="ee-integral" hidden aria-label="Depoimento completo de Érica Sampaio"><h3>O relato completo de Érica</h3><div class="ee-full">
+<p>Tive o privilégio de acompanhar Dr. Anderson durante o meu internato, nos plantões de UTI e sala vermelha, e posso afirmar com segurança que essa experiência foi decisiva para a minha formação médica.</p>
+<p>Com ele, aprendi a conduzir o paciente grave de forma sistematizada e segura, sempre com base no raciocínio clínico, reconhecendo precocemente os sinais de gravidade, identificando quais pacientes exigem atenção imediata e priorizarizando o atendimento em ambientes de alta demanda.</p>
+<p>Acompanhei e participei do manejo de diversas emergências, como edema agudo de pulmão, síndrome coronariana aguda, PCR, insuficiência respiratória aguda, choque séptico, choque cardiogênico, hipercalemia, cetoacidose diabética, síndrome urêmica…Cada atendimento era acompanhado de discussões fundamentadas, voltadas para a compreensão da fisiopatologia por trás de cada decisão.</p>
+<p>Um dos aspectos que mais me marcaram foi o ensino sobre manejo de via aérea, especialmente sobre reconhecer, com critério, o momento certo de indicar uma via aérea avançada, sem atrasar uma intervenção necessária. Também aprendi ventilação mecânica (algo que não tive muito contato na graduação): os parâmetros de ventilação protetora, o ajuste individualizado conforme a necessidade de cada paciente e a avaliação contínua da qualidade da ventilação. Além disso, quando iniciei o internato, eu não tinha domínio algum de gasometria arterial; hoje, interpreto e identifico os distúrbios ácido-base com muito mais segurança e rapidez.</p>
+<p>Uma situação que ilustra bem o impacto desses ensinamentos aconteceu no meu primeiro plantão como médica. Atendi um paciente que, à primeira vista, não aparentava gravidade, mas logo quando o vi identifiquei o padrão de respiração de Kussmaul. Naquele momento, tudo o que vivenciei no internato veio à mente: reconheci a suspeita de cetoacidose diabética e a gravidade do quadro, e consegui iniciar as medidas necessárias de forma rápida, organizada e segura. Foi ali que tive a real dimensão do quanto aqueles plantões me prepararam para a prática.</p>
+<p>Dr. Anderson alia profundo conhecimento técnico a uma didática clara, paciência e genuína disposição para ensinar. Seus ensinamentos vão muito além da prática clínica: com ele, aprendi também a importância de um cuidado humanizado, que enxerga o paciente para além da doença. Carrego esses aprendizados em cada plantão e recomendo, sem hesitar, a sua plataforma a todos os estudantes e médicos que desejam se sentir mais preparados diante do paciente grave.</p>
+<p>Érica Sampaio<br>CRM-PB 20.282</p>
+</div></section>
+<article class="ee-card ee-isaque">
+<div class="ee-portrait"><img src="img/depoimento-isaque-silva.jpg" alt="Isaque Silva, interno de medicina"><div class="ee-identidade"><div><strong>Isaque Silva</strong><span>Interno de medicina</span></div></div></div>
+<div class="ee-content"><p class="ee-context">APRENDIZAGEM DURANTE O ESTÁGIO · DISCUSSÕES CLÍNICAS</p><blockquote class="ee-quote">“[…] associar o conhecimento teórico <em>à prática clínica.</em>”</blockquote>
+<p class="ee-support">“Durante as quase três semanas de estágio, tivemos diversas discussões de casos clínicos que foram fundamentais para desenvolver meu raciocínio clínico […]”</p>
+<p class="ee-highlight">“Essas anotações têm sido muito úteis para revisar os conteúdos e compreender melhor os casos clínicos que encontro no plantão.”</p>
+<button class="ee-toggle" type="button" aria-expanded="false" aria-controls="ee-relato-isaque"><span class="ee-toggle-label">Ler depoimento completo</span><span class="ee-arrow" aria-hidden="true">⌄</span></button>
+</div></article>
+<section id="ee-relato-isaque" class="ee-integral" hidden aria-label="Depoimento completo de Isaque Silva"><h3>O relato completo de Isaque</h3><div class="ee-full">
+<p>Professor, suas aulas contribuíram muito para minha formação médica, principalmente pela maneira como o senhor consegue associar o conhecimento teórico à prática clínica.</p>
+<p>Durante as quase três semanas de estágio, tivemos diversas discussões de casos clínicos que foram fundamentais para desenvolver meu raciocínio clínico e compreender melhor a tomada de decisões diante dos pacientes. Além disso, a oportunidade de realizar procedimentos como intubação, acesso venoso central, paracentese e passagem de cateter de diálise, sempre sob sua supervisão, foi muito importante para desenvolver minha segurança e minhas habilidades práticas.</p>
+<p>Outro ensinamento que levo comigo é a importância de ser um médico humano, tanto na relação com os pacientes quanto no trabalho em equipe. O senhor sempre demonstrou que uma boa formação médica não depende apenas do domínio técnico e científico, mas também da maneira como tratamos as pessoas.</p>
+<p>Por fim, gostaria de destacar que muitos dos conhecimentos compartilhados durante o estágio continuam presentes na minha rotina. Quando vou para o plantão, costumo levar minhas anotações de bolso sobre gasometria arterial, hipercalcemia refratária, fibrilação atrial, bradicardia sintomática e tantos outros temas. Essas anotações têm sido muito úteis para revisar os conteúdos e compreender melhor os casos clínicos que encontro no plantão.</p>
+<p>Isaque Silva<br>Interno de medicina</p>
+</div></section>
+<p class="ee-note">Depoimentos referentes às experiências de aprendizagem durante o internato médico.</p>
+</div>
+
+
+<section class="para-quem" aria-labelledby="para-quem-titulo"><div class="container">
+<div class="pq-cabecalho"><p class="pq-eyebrow">PARA QUEM É</p><h2 id="para-quem-titulo">Feito para quem dá plantão.<br><em>e não quer travar na hora de prescrever.</em></h2></div>
+<div class="pq-niveis">
+<article class="pq-principal"><p class="pq-selo">QUEM MAIS APROVEITA</p><h3>O médico na linha de frente</h3><p class="pq-sub">A decisão e a prescrição estão nas suas mãos.</p>
+<ul><li><strong>Recém-formado</strong> que assume plantão em pronto-socorro, UPA, enfermaria ou UTI</li>
+<li><strong>Residente</strong> que quer revisar a conduta com a diretriz atualizada</li>
+<li><strong>Médico</strong> que sabe a teoria, mas trava na dose, na diluição e na velocidade</li></ul></article>
+<article class="pq-card"><p class="pq-selo pq-selo2">TAMBÉM É PARA VOCÊ</p><h3>Estudantes e internos de medicina</h3><p>Hoje a assinatura ainda não é sua, mas vai ser. Chegue ao internato e ao primeiro plantão sabendo o que fazer, e por quê.</p></article>
+<article class="pq-card"><p class="pq-selo pq-selo2">TAMBÉM É PARA VOCÊ</p><h3>Enfermagem, fisioterapia e outros profissionais da saúde</h3><p>Conheça o protocolo e o porquê de cada conduta, do preparo à monitorização, para participar do atendimento e conversar com o médico com segurança.</p></article>
+</div>
+<div class="pq-nao"><p class="pq-nao-tit">Não é para você se…</p><ul>
+<li>procura um curso de <strong>nefrologia</strong> ou de todos os distúrbios eletrolíticos</li>
+<li>atende <strong>crianças</strong>: o curso é sobre hipercalemia em adultos</li>
+<li>quer <strong>decorar</strong> um fluxograma sem entender o porquê de cada passo</li></ul></div>
+<div class="pq-acao"><p class="pq-virada">Se você se reconheceu em um desses perfis, o curso foi feito para você.</p><a class="cta" href="#matricula"><span class="cta-texto">Esse curso é para mim</span><span aria-hidden="true">↓</span></a><p>Veja abaixo tudo o que está incluído e o investimento.</p></div>
+</div></section>
+<section class="oferta-nova" id="matricula" aria-labelledby="oferta-titulo"><div class="container of-grade">
+<div class="of-conteudo">
+<p class="of-eyebrow">SUA MATRÍCULA · TURMA 01</p>
+<h2 id="oferta-titulo">Tudo para o próximo potássio alto.<br><em>em um único acesso.</em></h2>
+<div class="of-grupo"><p class="of-grupo-nome">Para praticar</p><ul>
+<li class="of-destaque"><strong>Oficinas de prescrição · 10 casos</strong><span>Ampola, dose, diluição, velocidade e monitorização, com feedback em cada etapa (AgoraPrescreva).</span></li>
+<li><strong>270 questões com feedback</strong><span>5 por aula (170) e mais 100 no AgoraQuiz, em modo Estudo ou Simulado.</span></li>
+<li><strong>Caso clínico simulado</strong><span>Do resultado do exame à passagem do caso, com a resposta do paciente (AgoraAtenda).</span></li>
+</ul></div>
+<div class="of-grupo"><p class="of-grupo-nome">Para aprender</p><ul>
+<li><strong>34 videoaulas em 9 módulos</strong><span>Na ordem em que as decisões acontecem no plantão.</span></li>
+<li><strong>E-book de apoio · 113 páginas</strong><span>Para revisar offline, quando e onde quiser.</span></li>
+<li><strong>Biblioteca de referências</strong><span>A diretriz da UK Kidney Association e as revisões científicas do UpToDate que fundamentam o curso.</span></li>
+</ul></div>
+<div class="of-grupo"><p class="of-grupo-nome">Para consultar e revisar</p><ul>
+<li><strong>AgoraFarm</strong><span>Apresentações, concentrações, doses e preparo dos medicamentos, para consultar no leito.</span></li>
+<li><strong>AgoraRevise · caderno de erros</strong><span>Seu desempenho mostra exatamente o que revisar.</span></li>
+</ul></div>
+<div class="of-turma"><p class="of-turma-rotulo">SÓ PARA A TURMA 01</p><ul>
+<li><strong>Grupo exclusivo no WhatsApp</strong> com os primeiros alunos do curso, junto comigo</li>
+<li><strong>Atualizações do curso</strong> durante os 12 meses</li>
+<li><strong>Preço de lançamento</strong>, que pode ser reajustado nas próximas turmas</li></ul></div>
+</div>
+<aside class="of-cartao" aria-label="Preço e garantia">
+<p class="of-cartao-rotulo" data-oferta-etiqueta>INVESTIMENTO · TURMA 01</p>
+<p class="of-preco" data-preco>R$ 197,00</p>
+<p class="of-parcelas">à vista no Pix, ou em até 12x no cartão, pelo Mercado Pago</p>
+<p class="of-ancora">Menos de <strong>R$ 6 por aula</strong>, com 12 meses de acesso.</p>
+<a class="cta of-cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular</span><span aria-hidden="true">→</span></a>
+<p class="of-seguro" data-seguranca-pagamento>Pagamento seguro pelo Mercado Pago · compra única, sem mensalidade. Depois do pagamento, é só entrar com o mesmo e-mail da compra.</p>
+<div class="of-garantia"><img class="of-selo" src="img/garantia-7-dias-original.jpg" width="700" height="700" loading="lazy" alt="Garantia de 7 dias"><div><p class="of-garantia-tit">Garantia incondicional</p><p>Entre, assista às aulas e faça as questões. Se em até 7 dias achar que o curso não vai mudar sua conduta no próximo plantão, mande um e-mail: devolvo 100%, sem formulário e sem perguntas.</p></div></div>
+<p class="of-letra">Um bom curso médico não precisa de letra miúda.</p>
+</aside>
+</div></section>
+<section class="faq-nova" id="duvidas" aria-labelledby="faq-titulo"><div class="container fq-grade">
+<div class="fq-lado"><p class="fq-eyebrow">SUAS DÚVIDAS</p><h2 id="faq-titulo">Antes de começar,<br><em>sem letra miúda.</em></h2>
+<p>As perguntas que mais aparecem antes da matrícula, respondidas de forma direta.</p>
+<a class="cta fq-cta" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular</span><span aria-hidden="true">→</span></a>
+<p class="fq-mini">R$ 197 · garantia de 7 dias</p></div>
+<div class="fq-lista">
+<details class="fq-item" open><summary>Sou interno. O curso não é avançado demais para mim?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Não. O curso começa do primeiro potássio elevado na tela e da fisiologia que muda a conduta, e avança na ordem do plantão até os casos que fogem do padrão. Quem já é residente ou médico usa o mesmo percurso para revisar a conduta com base na diretriz atualizada.</p></div></details>
+<details class="fq-item"><summary>Não sou médico. O curso serve para mim?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Serve. Enfermeiros, técnicos de enfermagem, fisioterapeutas e outros profissionais da saúde aprendem o protocolo, entendem por que cada conduta é adotada e acompanham o atendimento do preparo à monitorização. Isso ajuda a participar do cuidado e a conversar com o médico com segurança. Quem mais aproveita é o médico na linha de frente, porque a decisão e a prescrição estão nas mãos dele.</p></div></details>
+<details class="fq-item"><summary>Por que fazer o curso, se a diretriz e os vídeos gratuitos estão aí?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>A diretriz diz o que fazer; o curso treina como fazer. Cada aula termina em questões com feedback explicado, você pratica a prescrição em 10 casos (dose, diluição, velocidade e monitorização) e conduz um paciente simulado do exame à passagem do caso. Tudo com a didática de quem foi professor por muitos anos antes de ser médico.</p></div></details>
+<details class="fq-item"><summary>Quanto tempo leva para fazer o curso?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Depende de você, e esse é o ponto. São 34 aulas em 9 módulos, e junto delas vêm as práticas: as questões do AgoraQuest e do AgoraQuiz, as oficinas do AgoraPrescreva, a consulta no AgoraFarm e o paciente do AgoraAtenda. Quem já domina o tema avança mais rápido; quem precisa de mais tempo para fixar segue no próprio ritmo. O que importa é que está tudo disponível por 12 meses, para você fazer no seu tempo e do seu jeito, encaixando na sua rotina de estudo e de plantão.</p></div></details>
+<details class="fq-item"><summary>O curso dá certificado?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Não. Esta oferta não inclui certificado. O foco é o aprendizado e a prática com aulas, questões, oficinas de prescrição e atendimento simulado. Se você precisa de certificado para horas complementares, considere essa condição antes de se matricular.</p></div></details>
+<details class="fq-item"><summary>Em que o conteúdo se baseia? Ele é atualizado?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Em duas fontes principais: a diretriz hospitalar de hipercalemia da UK Kidney Association, na atualização de julho de 2026, e as revisões científicas do UpToDate sobre causas e avaliação, manifestações clínicas, tratamento e prevenção da hipercalemia. As referências ficam reunidas numa biblioteca dentro da plataforma, para você consultar a fonte de cada conduta. Durante os 12 meses de acesso da Turma 01, o curso recebe atualizações.</p></div></details>
+<details class="fq-item"><summary>Consigo usar no celular, inclusive durante o plantão?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Consegue. A plataforma se adapta ao celular, ao tablet e ao computador, então você acessa as aulas, as questões, as oficinas e o AgoraFarm de qualquer aparelho com internet, inclusive para conferir um medicamento no meio do plantão.</p></div></details>
+<details class="fq-item"><summary>Como funciona o pagamento? É uma assinatura?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Não é assinatura e não há cobrança recorrente. O valor à vista é R$ 197, no Pix. No cartão, você pode parcelar em até 12 vezes pelo Mercado Pago, com os acréscimos mostrados pela própria plataforma antes de você confirmar.</p></div></details>
+<details class="fq-item"><summary>Preciso criar uma conta antes de pagar? Quando recebo o acesso?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Não. Você paga primeiro, no ambiente seguro do Mercado Pago. Depois da aprovação, crie uma conta gratuita na AgoraMed (ou entre na sua) com o mesmo e-mail usado na compra e confirme esse endereço: o curso completo é liberado logo em seguida. Se a sua conta usa outro e-mail, fale com a AgoraMed antes de comprar.</p></div></details>
+<details class="fq-item"><summary>Como entro no grupo do WhatsApp da Turma 01?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Você não precisa pedir. Ao criar sua conta na plataforma, um dos campos do cadastro é o seu WhatsApp. Quando o grupo da Turma 01 for aberto, os alunos que adquiriram o curso são adicionados por esse número. Se preferir não participar, é só sair do grupo.</p></div></details>
+<details class="fq-item"><summary>E se eu achar que o curso não é para mim?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Você tem 7 dias, contados da ativação do curso, para pedir o reembolso por e-mail. A devolução é integral, pelo mesmo meio de pagamento, sem formulário e sem pedir justificativa. É a garantia que está junto do preço, e ela também cumpre o direito de arrependimento do art. 49 do Código de Defesa do Consumidor.</p></div></details>
+<details class="fq-item"><summary>O curso substitui o treinamento prático supervisionado?<span class="fq-mais" aria-hidden="true"></span></summary><div class="fq-resp"><p>Não. É uma formação complementar: prepara o seu raciocínio e a sua prescrição, mas não substitui a supervisão, os protocolos do seu hospital nem o julgamento clínico.</p></div></details>
+</div></div></section>
+<section class="fechamento" aria-labelledby="fechamento-titulo"><div class="container fc-conteudo">
+<h2 id="fechamento-titulo">O potássio veio alto.<br><em>prepare o seu próximo passo.</em></h2>
+<div class="fc-caminhos">
+<div class="fc-caminho fc-hoje"><p class="fc-rotulo">Continuar como está</p><p>Precisar organizar a conduta diante do paciente, enquanto busca esclarecer dúvidas de dose, diluição e velocidade.</p></div>
+<div class="fc-caminho fc-curso"><p class="fc-rotulo">Chegar preparado</p><p>Entrar no próximo plantão já tendo praticado cada prescrição, com feedback, e sabendo o porquê de cada passo.</p></div>
+</div>
+<ul class="fc-resumo"><li>34 aulas</li><li>270 questões com feedback</li><li>10 casos de prescrição</li><li>Caso clínico simulado</li><li>Garantia de 7 dias</li></ul>
+<a class="cta fc-cta" data-slot="final" data-matricula href="matricula-hipercalemia.html"><span class="cta-texto">Quero me matricular por <span data-preco>R$ 197,00</span></span><span aria-hidden="true">→</span></a>
+<p class="fc-condicoes">Pix ou até 12x no cartão · acesso por 12 meses · garantia incondicional de 7 dias</p>
+<div class="fc-ps">
+<p><strong>P.S.</strong> Durante anos, meu trabalho foi fazer alunos de matemática entenderem o que parecia impossível. Hoje faço o mesmo com a hipercalemia, à beira do leito. Se você já saiu de um plantão com a sensação de ter feito a conduta certa sem entender bem por quê, este curso foi feito para você. E, se em 7 dias achar que ele não mudou a sua conduta, eu devolvo 100%.</p>
+<p><strong>P.P.S.</strong> O grupo no WhatsApp e o preço de lançamento são da Turma 01. Nas próximas turmas, o preço pode ser reajustado.</p>
+<div class="fc-assinatura"><img src="img/dr-anderson-retrato.jpg" width="96" height="96" loading="lazy" alt=""><div><strong>Dr. Anderson Gleryston</strong><span>CRM-PB 14.580</span></div></div>
+</div>
+</div></section></main><div class="matricula-mobile" hidden><div><strong data-preco>R$ 197,00</strong><small>Compra única · acesso por 12 meses</small></div><a class="cta" data-matricula href="matricula-hipercalemia.html">Comprar →</a></div><footer class="container"><span>AGORAMED · Pronto para o plantão</span><a href="mailto:drandersongleryston@gmail.com">Contato</a><small class="nota-metricas">Para avaliar a navegação, registramos contagens agregadas de eventos da página e do checkout. Os eventos não incluem nome, e-mail, telefone ou identificador de sessão.</small></footer><script src="js/funil-agoramed.js?v=1" defer></script><script src="js/demonstracao-quest.js?v=2" defer></script><script src="js/hipercalemia-venda.js?v=140" defer></script><script src="js/depoimentos-hipercalemia.js?v=1" defer></script></body></html>
