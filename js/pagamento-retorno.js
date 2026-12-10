@@ -20,7 +20,7 @@
   botao.disabled=true;
   try{
    const r=await fetch((teste?'/api/pagamento/teste?id=':'/api/pagamento/status?id=')+encodeURIComponent(id),{credentials:'same-origin',cache:'no-store'}),d=await r.json();
-   if([401,403].includes(r.status)){titulo.textContent='Entre para consultar seu pedido.';estado.textContent='Entre na conta AgoraMed associada a esta compra ou troque para a conta com o e-mail usado no checkout.';trocarConta.hidden=false;return;}
+   if([401,403].includes(r.status)){titulo.textContent='Entre para consultar seu pedido.';estado.textContent='Entre na conta AgoraMed associada a esta compra ou troque para a conta com o e-mail informado na matrícula.';trocarConta.hidden=false;return;}
    if(!r.ok||!d.ok)throw Error();
    if(!teste&&d.pedidoNaoVinculado&&d.emailPagador)sessionStorage.setItem('agoramed-email-compra',d.emailPagador);
    const textos={aprovado:teste?['Pagamento de teste aprovado.','A confirmação foi recebida. O acesso fictício vale somente na homologação.']:['Pagamento aprovado. Seu curso está liberado.','As aulas e ferramentas do curso estão disponíveis na plataforma.'],pendente:['Pagamento aguardando confirmação.','Seu acesso será liberado apenas após a aprovação confirmada pelo Mercado Pago.'],rejeitado:['Pagamento recusado.','Essa tentativa não libera acesso. Você pode voltar à matrícula para tentar novamente.'],refunded:['Pagamento estornado.',teste?'O valor fictício foi reembolsado. O acesso correspondente está bloqueado.':'O pagamento foi estornado. O acesso associado a essa compra foi encerrado.'],charged_back:['Pagamento contestado.','O acesso correspondente está bloqueado.'],cancelled:['Pagamento cancelado.','Essa tentativa não libera acesso.'],expired:['Pedido expirado.','Volte à matrícula para iniciar uma nova tentativa.']};
@@ -36,12 +36,12 @@
    }
    if(d.estado==='aprovado'&&!teste&&d.pedidoNaoVinculado){
     marcarEtapa(2);titulo.textContent='Pagamento aprovado. Falta ativar seu acesso.';
-    if(d.emailIncompativel){estado.textContent='A conta aberta usa outro e-mail. Vincule a compra com uma conta AgoraMed confirmada usando o mesmo e-mail informado no Mercado Pago.';trocarConta.hidden=false;}
-    else if(d.emailPagadorIndisponivel){estado.textContent='Não conseguimos confirmar o e-mail do pagador automaticamente. Fale com a AgoraMed para vincular sua compra.';}
-    else{estado.textContent='Crie sua conta AgoraMed ou entre com a conta que usa o mesmo e-mail informado no checkout do Mercado Pago.';criarConta.hidden=false;trocarConta.hidden=false;}
+    if(d.emailIncompativel){estado.textContent='A conta aberta usa outro e-mail. Vincule a compra com uma conta AgoraMed confirmada usando o mesmo e-mail informado na matrícula AgoraMed.';trocarConta.hidden=false;}
+    else if(d.emailPagadorIndisponivel){estado.textContent='Não conseguimos confirmar o e-mail da matrícula automaticamente. Fale com a AgoraMed para vincular sua compra.';}
+    else{estado.textContent='Crie sua conta AgoraMed ou entre com a conta que usa o mesmo e-mail informado na matrícula AgoraMed.';criarConta.hidden=false;trocarConta.hidden=false;}
     document.querySelector('#pagamento-prazo').textContent='Depois de confirmar o e-mail da conta, a compra será vinculada ao curso de Hipercalemia.';
    }
-   if(d.estado==='aprovado'&&(teste?d.acessoSimulado:d.acessoLiberado)){marcarEtapa(4);curso.hidden=false;criarConta.hidden=true;trocarConta.hidden=true;if(!teste){sessionStorage.removeItem('agoramed-operacao-compra');sessionStorage.removeItem('agoramed-email-compra');}document.querySelector('#pagamento-prazo').textContent=(teste?'Acesso de teste até ':'Acesso até ')+new Date(d.fim).toLocaleDateString('pt-BR')+'.';}
+   if(d.estado==='aprovado'&&(teste?d.acessoSimulado:d.acessoLiberado)){marcarEtapa(4);curso.hidden=false;criarConta.hidden=true;trocarConta.hidden=true;if(!teste){sessionStorage.removeItem('agoramed-operacao-compra');sessionStorage.removeItem('agoramed-operacao-cupom');sessionStorage.removeItem('agoramed-email-compra');}document.querySelector('#pagamento-prazo').textContent=(teste?'Acesso de teste até ':'Acesso até ')+new Date(d.fim).toLocaleDateString('pt-BR')+'.';}
   }catch{estado.textContent='Não conseguimos confirmar o pedido agora. Tente novamente; não é necessário refazer o pagamento.';}finally{botao.disabled=false;}
  }
  botao.onclick=consultar;consultar();
