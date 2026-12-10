@@ -10,15 +10,16 @@
   if(real&&d.acessoLiberado){document.querySelector('#checkout-meu-curso').hidden=false;estado.textContent='Você já tem acesso a este curso. Pode continuar seus estudos sem fazer outro pagamento.';return;}
   if(real||d.testeHabilitado){acoes.hidden=false;document.querySelector('#checkout-nota-teste').hidden=real;botao.textContent=real?'Continuar para o Mercado Pago →':'Abrir checkout de teste →';estado.textContent=real?'Você irá ao Mercado Pago para pagar. Depois, crie sua conta AgoraMed com o mesmo e-mail usado no checkout para ativar o curso.':'Prévia de matrícula: o checkout está disponível apenas para simulações autorizadas.';}
   else{estado.textContent='As matrículas ainda não estão abertas. Você pode solicitar um aviso para acompanhar o lançamento.';interesse.hidden=false;}
+  const campoCupom=document.querySelector('#checkout-cupom');if(campoCupom)campoCupom.disabled=!real;
   let executando=false;
   botao.onclick=async()=>{
    if(executando)return;executando=true;
    botao.disabled=true;estado.textContent=real?'Preparando seu pedido…':'Preparando seu pedido fictício…';
    try{
-    let operacaoId=sessionStorage.getItem('agoramed-operacao-compra');if(!/^[a-f0-9-]{36}$/i.test(operacaoId||'')){operacaoId=crypto.randomUUID();sessionStorage.setItem('agoramed-operacao-compra',operacaoId);}
-    const r=await fetch(real?'/api/pagamento/checkout':'/api/pagamento/teste',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operacaoId})}),p=await r.json();
+    const cupom=real?(campoCupom?.value||'').trim():'';const chaveOperacao=cupom?'agoramed-operacao-cupom':'agoramed-operacao-compra';let operacaoId=sessionStorage.getItem(chaveOperacao);if(!/^[a-f0-9-]{36}$/i.test(operacaoId||'')){operacaoId=crypto.randomUUID();sessionStorage.setItem(chaveOperacao,operacaoId);}
+    const r=await fetch(real?'/api/pagamento/checkout':'/api/pagamento/teste',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operacaoId,...(cupom?{cupom}:{})})}),p=await r.json();
     if(r.status===401){acoes.hidden=true;document.querySelector('#checkout-login-acoes').hidden=false;}
-    if(p.novoPedido)sessionStorage.removeItem('agoramed-operacao-compra');if(!r.ok||!p.ok)throw Error(p.erro||'Não foi possível preparar o pedido.');
+    if(p.novoPedido)sessionStorage.removeItem(chaveOperacao);if(!r.ok||!p.ok)throw Error(p.erro||'Não foi possível preparar o pedido.');
     if(p.acessoLiberado){location.assign('/api/curso?id=fa3c5d8d-94c4-4321-be7a-1cc45741a983');return;}
     const url=new URL(p.url);if(url.protocol!=='https:'||url.hostname!=='www.mercadopago.com.br'||url.pathname!=='/checkout/v1/redirect'||url.username||url.password)throw Error('O endereço de pagamento não pôde ser validado.');
     sessionStorage.setItem(real?'agoramed-pedido-real':'agoramed-pedido-teste',p.id);location.assign(url.href);
