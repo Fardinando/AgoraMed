@@ -22,3 +22,17 @@ test('service worker busca versão atual da oferta e nunca intercepta API de pag
  const evento=pathname=>({request:{method:'GET',url:'https://agoramed.example'+pathname},respondWith:p=>resposta=p,waitUntil:p=>esperas.push(p)});
  listeners.fetch(evento('/api/pagamento/oferta'));assert.equal(resposta,undefined);listeners.fetch(evento('/hipercalemia.html'));assert.equal((await resposta).rede,true);await Promise.all(esperas);assert.equal(puts.length,1);
 });
+
+test('matrícula solicita e-mail uma vez com aviso de digitação',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../matricula-hipercalemia.html'),'utf8'),js=fs.readFileSync(path.join(__dirname,'../js/checkout-hipercalemia.js'),'utf8');
+ assert.equal((html.match(/type="email"/g)||[]).length,1);assert.match(html,/Atenção:<\/strong> digite seu e-mail corretamente/);assert.doesNotMatch(js,/checkout-email-confirmacao/);
+});
+test('order de produção encaminha e-mail registrado sem alterar preço ou parcelas',async()=>{
+ const module={exports:{}};let corpo;
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/mercado-pago-producao.js'),'utf8'),{module,AbortSignal,encodeURIComponent,Date,process:{env:{VERCEL_ENV:'production',MERCADO_PAGO_ACCESS_TOKEN:'fake',MERCADO_PAGO_WEBHOOK_SECRET:'fake'}},require:n=>require('../lib/mercado-pago'),fetch:async(url,op)=>{
+ if(url.endsWith('/users/me'))return {ok:true,json:async()=>({id:'1234'})};
+ corpo=JSON.parse(op.body);return {ok:true,json:async()=>({id:'ORD123',external_reference:'pedido',currency:'BRL',user_id:'1234',integration_data:{application_id:'3416187309401938'},total_amount:'197.00',status:'created',checkout_url:'https://www.mercadopago.com.br/checkout/v1/redirect?order_id=ORD123'})};
+ }});
+ await module.exports.criar({id:'pedido',preco_centavos:19700,email_matricula:'aluno@example.com'},'Hipercalemia');
+ assert.equal(corpo.payer.email,'aluno@example.com');assert.equal(corpo.total_amount,'197.00');assert.equal(corpo.config.payment_method.max_installments,12);
+});
