@@ -15,10 +15,9 @@
   let executando=false;
   botao.onclick=async()=>{
    if(executando)return;
-   const campo=document.querySelector('#checkout-email'),confirmacao=document.querySelector('#checkout-email-confirmacao');
+   const campo=document.querySelector('#checkout-email');
    const email=campo.value.trim().toLowerCase();
-   if(real&&(!campo.reportValidity()||!confirmacao.reportValidity()))return;
-   if(real&&email!==confirmacao.value.trim().toLowerCase()){estado.textContent='Os e-mails informados não coincidem.';return;}
+   if(real&&!campo.reportValidity())return;
    executando=true;
    botao.disabled=true;estado.textContent=real?'Preparando seu pedido…':'Preparando seu pedido fictício…';
    try{
